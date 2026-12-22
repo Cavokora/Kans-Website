@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KANS, Kosovo Air Navigation Services</title>
+<script src="js/motion.min.js"></script>
+</head>
+<body>
+<style>
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/font-1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/font-1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/font-1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Martian Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/font-2.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+body { margin: 0; }
+.k { --ease: cubic-bezier(.22, 1, .36, 1); }
+.k.night {
+  --bg: #0d0c1d; --surface: #15142c; --raised: #1c1b38; --footer: #0a0918;
+  --line: rgba(241, 240, 248, .08); --line-2: rgba(241, 240, 248, .14);
+  --t1: #f1f0f8; --t2: #b9b8d0; --t3: #8f8eaa; --accent: #d6aa55; --accent-ink: #d6aa55;
+  --btn-bg: #d6aa55; --btn-ink: #0d0c1d; --btn2-bg: rgba(241, 240, 248, .08); --btn2-ink: #f1f0f8;
+  --hover-bg: #f1f0f8; --hover-ink: #0d0c1d; --alt-hover: #1c1b38; --about-bg: #15142c; --box-bg: #1c1b38;
+  --track: #8f8eaa; --fig: #d6aa55; --pp-bg: rgba(13, 12, 29, .74); --hdr-t2: #c9c8de; --hero-p: #d4d3e6; --note: #c9c8de;
+  --veil-a: rgba(7, 6, 17, .94); --veil-b: rgba(7, 6, 17, .72); --veil: rgba(10, 9, 25, .6); --scheme: dark;
+}
+.k.day {
+  --bg: #f5f7fa; --surface: #ffffff; --raised: #eceff4; --footer: #1b1a33;
+  --line: rgba(27, 26, 51, .08); --line-2: rgba(27, 26, 51, .14);
+  --t1: #1b1a33; --t2: #4b4a63; --t3: #6b6a82; --accent: #d6aa55; --accent-ink: #8a6620;
+  --btn-bg: #1b1a33; --btn-ink: #ffffff; --btn2-bg: rgba(255, 255, 255, .78); --btn2-ink: #1b1a33;
+  --hover-bg: #8a6620; --hover-ink: #ffffff; --alt-hover: #ffffff; --about-bg: #eceff4; --box-bg: #fbf4e4;
+  --track: #a3a2b8; --fig: #8a6620; --pp-bg: rgba(255, 255, 255, .86); --hdr-t2: #1f1e36; --hero-p: #2b2a42; --note: #1b1a33;
+  --veil-a: rgba(246, 242, 236, .95); --veil-b: rgba(246, 242, 236, .8); --veil: rgba(244, 238, 228, .66); --scheme: light;
+}
+a { color: inherit; }
+.k * { box-sizing: border-box; }
+.k h1, .k h2, .k h3, .k h4, .k p, .k ul { margin: 0; }
+.k ul { list-style: none; padding: 0; }
+.k a { text-decoration: none; }
+.k a:focus-visible, .k button:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 4px; border-radius: 4px; }
+.k .in { max-width: 1280px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+.k .mono { font-family: "Martian Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: 0; }
+.k svg.ic { width: 20px; height: 20px; flex: none; }
+.k .skip { position: absolute; z-index: 10; left: 16px; top: -64px; background: var(--t1); color: var(--bg); padding: 8px 16px; border-radius: 8px; font-size: 14px; font-weight: 500; }
+.k .skip:focus { top: 16px; }
+.k .hdr { position: absolute; top: 0; left: 0; right: 0; z-index: 4; }
+.k .hdr .in { height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.k .brand { display: flex; align-items: center; gap: 12px; }
+.k .brand small { display: block; margin-top: 4px; font-size: 12px; line-height: 1; color: var(--t2); }
+.k .hdr .brand small, .k .hdr .nav a, .k .hdr .langs a { color: var(--hdr-t2); }
+.k .hdr .nav, .k .hdr .hr { height: 48px; align-items: center; padding: 0 6px 0 16px; border-radius: 12px; background: var(--pp-bg); }
+.k .hdr .nav { padding: 0 16px; }
+.k .nav { display: flex; gap: 28px; font-size: 15px; font-weight: 500; }
+.k .nav a { transition: color .16s var(--ease); }
+.k .hdr .nav a:hover { color: var(--t1); }
+.k .hr { display: flex; align-items: center; gap: 16px; }
+.k .langs { display: flex; gap: 4px; }
+.k .langs a { padding: 8px 6px 6px; border-bottom: 1px solid transparent; }
+.k .hdr .langs a.on { color: var(--t1); border-bottom-color: var(--accent-ink); }
+.k .btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 10px; font-size: 15px; font-weight: 500; transition: background-color .16s var(--ease), color .16s var(--ease), transform .16s var(--ease); }
+.k .btn:active { transform: scale(.98); }
+.k .btn.pri { background: var(--btn-bg); color: var(--btn-ink); }
+.k .btn.pri:hover { background: var(--hover-bg); color: var(--hover-ink); }
+.k .btn.alt { background: var(--btn2-bg); color: var(--btn2-ink); box-shadow: inset 0 0 0 1px var(--line-2); }
+.k .btn.alt:hover { background: var(--alt-hover); }
+.k .btn.sm { height: 36px; padding: 0 16px; border-radius: 8px; font-size: 14px; }
+.k .hero { position: relative; height: 920px; overflow: hidden; }
+.k.day .hero { background: #5d6b44; }
+.k.night .hero { background: #06050e; }
+.k .scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.k .vid { object-fit: cover; object-position: 50% 50%; background: #c9d6e2; }
+.k .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 52% 34% at 50% 25%, var(--veil), rgba(0, 0, 0, 0) 72%), linear-gradient(0deg, var(--veil) 0, rgba(0, 0, 0, 0) 140px); }
+.k .copy { position: relative; z-index: 2; padding-top: 144px; text-align: center; display: grid; justify-items: center; gap: 24px; }
+.k .copy > * { animation: k-rise .5s var(--ease) both; }
+.k .copy > :nth-child(2) { animation-delay: .08s; }
+.k .copy > :nth-child(3) { animation-delay: .16s; }
+.k .copy > :nth-child(4) { animation-delay: .24s; }
+@keyframes k-rise { from { opacity: 0; transform: translateY(8px); } }
+.k .copy .eyebrow { font-family: "Martian Mono", ui-monospace, monospace; font-size: 12px; color: var(--accent-ink); }
+.k .copy h1 { font-weight: 400; font-size: 76px; line-height: 1.04; letter-spacing: -.03em; color: var(--t1); max-width: 960px; text-wrap: balance; }
+.k .copy p { font-size: 19px; line-height: 30px; color: var(--hero-p); max-width: 36rem; }
+.k .acts { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.k .note { position: absolute; z-index: 3; left: 32px; right: 32px; bottom: 20px; display: flex; justify-content: space-between; align-items: end; gap: 16px; font-size: 12px; color: var(--note); }
+.k .note .mono { color: var(--note); }
+.k .credit { display: block; margin-top: 4px; font-size: 11px; opacity: .85; }
+.k .ctl { display: flex; align-items: center; gap: 8px; }
+.k .seg { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--pp-bg); box-shadow: inset 0 0 0 1px var(--line-2); }
+.k .seg button, .k .pp { border: 0; background: transparent; color: var(--t1); font: 500 13px "Hanken Grotesk", sans-serif; cursor: pointer; }
+.k .seg button { height: 30px; padding: 0 12px; border-radius: 7px; color: var(--t2); transition: background-color .16s var(--ease), color .16s var(--ease); }
+.k .seg button[aria-pressed="true"] { background: var(--t1); color: var(--bg); }
+.k .pp { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 10px; background: var(--pp-bg); box-shadow: inset 0 0 0 1px var(--line-2); }
+.k .pp svg { width: 14px; height: 14px; }
+.k .quick { padding-top: 48px; }
+.k .qgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.k .q { display: grid; grid-template-columns: 40px 1fr 16px; gap: 16px; align-items: start; padding: 28px 24px; }
+.k .q + .q { border-left: 1px solid var(--line); }
+.k .q .box { width: 40px; height: 40px; border-radius: 10px; background: var(--box-bg); display: grid; place-items: center; color: var(--accent-ink); }
+.k .q b { display: block; font-size: 17px; font-weight: 500; color: var(--t1); }
+.k .q small { display: block; margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--t2); }
+.k .q .go { width: 16px; height: 16px; margin-top: 4px; color: var(--t3); transition: transform .16s var(--ease), color .16s var(--ease); }
+.k .q:hover .go { transform: translateX(4px); color: var(--accent-ink); }
+.k .sec { padding-top: 128px; padding-bottom: 128px; }
+.k .h2 { font-size: 56px; font-weight: 400; line-height: 1.05; letter-spacing: -.03em; color: var(--t1); text-wrap: balance; }
+.k .lead { font-size: 17px; line-height: 28px; color: var(--t2); max-width: 30rem; }
+.k .svc-grid { display: grid; grid-template-columns: 4fr 8fr; gap: 64px; align-items: start; }
+.k .svc-grid .lead { margin-top: 24px; }
+.k .list { border-top: 1px solid var(--line); }
+.k .item { display: grid; grid-template-columns: 96px 1fr 1.2fr 20px; gap: 24px; align-items: center; padding: 28px 0; border-bottom: 1px solid var(--line); }
+.k .item .mono { color: var(--accent-ink); font-size: 13px; }
+.k .item h3 { font-size: 22px; font-weight: 500; letter-spacing: -.01em; color: var(--t1); }
+.k .item p { font-size: 15px; line-height: 22px; color: var(--t2); }
+.k .item .go { color: var(--t3); transition: transform .16s var(--ease), color .16s var(--ease); }
+.k .item:hover .go { transform: translateX(4px); color: var(--accent-ink); }
+.k .ops-head { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: end; }
+.k .ops-body { margin-top: 48px; display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: stretch; }
+.k .moment { border-top: 1px solid var(--line-2); padding-top: 32px; display: grid; align-content: space-between; gap: 32px; }
+.k .moment .lbl { font-size: 15px; color: var(--t2); }
+.k .fig { margin-top: 16px; font-size: 128px; font-weight: 400; line-height: 1; letter-spacing: -.04em; color: var(--fig); font-variant-numeric: tabular-nums; }
+.k .chg { margin-top: 16px; font-size: 15px; color: var(--t2); font-variant-numeric: tabular-nums; }
+.k .split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 14px; color: var(--t2); }
+.k .split b { display: block; margin-bottom: 4px; font-size: 24px; font-weight: 500; color: var(--t1); font-variant-numeric: tabular-nums; }
+.k .years .lbl { font-size: 15px; color: var(--t2); padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.k .yr { display: grid; grid-template-columns: 48px 1fr 72px; gap: 16px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.k .yr .mono { color: var(--t2); }
+.k .track { height: 8px; border-radius: 4px; background: var(--raised); overflow: hidden; }
+.k .track i { display: block; height: 100%; border-radius: 4px; background: var(--track); }
+.k .yr.now .track i { background: var(--accent); }
+.k .yr span.v { text-align: right; font-size: 15px; font-weight: 500; color: var(--t1); font-variant-numeric: tabular-nums; }
+.k .src { margin-top: 16px; font-size: 13px; color: var(--t3); }
+.k .about { background: var(--about-bg); }
+.k .ab-grid { display: grid; grid-template-columns: 6fr 5fr; gap: 64px; align-items: center; }
+.k .ab-grid p.t { margin-top: 24px; font-size: 17px; line-height: 30px; color: var(--t2); max-width: 34rem; }
+.k .more { margin-top: 32px; display: inline-flex; gap: 8px; align-items: center; font-size: 15px; font-weight: 500; color: var(--accent-ink); }
+.k .more .go { transition: transform .16s var(--ease); }
+.k .more:hover .go { transform: translateX(4px); }
+.k .pic { height: 520px; border-radius: 16px; background: url("media/tower.jpg?v=4") center 40% / cover no-repeat; }
+.k .news-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 40px; }
+.k .nrow { display: grid; grid-template-columns: 160px 1fr 20px; gap: 24px; align-items: center; padding: 24px 0; border-top: 1px solid var(--line); }
+.k .nrow:last-child { border-bottom: 1px solid var(--line); }
+.k .nrow .tag { font-size: 14px; color: var(--t3); }
+.k .nrow h3 { font-size: 20px; font-weight: 500; color: var(--t1); transition: color .16s var(--ease); }
+.k .nrow:hover h3 { color: var(--accent-ink); }
+.k .nrow .go { color: var(--t3); }
+.k .ftr { background: var(--footer); border-top: 1px solid var(--line); --t1: #f1f0f8; --t2: #c9c8de; --t3: #a9a8c6; --line: rgba(241, 240, 248, .1); }
+.k .f-grid { display: grid; grid-template-columns: 5fr 3fr 3fr 3fr; gap: 40px; padding-top: 80px; padding-bottom: 64px; }
+.k .f-grid .brand { margin-bottom: 24px; }
+.k .f-grid p { font-size: 15px; line-height: 26px; color: var(--t2); }
+.k .f-grid h4 { font-size: 14px; font-weight: 500; color: var(--t1); margin-bottom: 16px; }
+.k .f-grid ul { display: grid; gap: 8px; font-size: 15px; color: var(--t2); }
+.k .f-grid ul a { transition: color .16s var(--ease); }
+.k .f-grid ul a:hover { color: var(--t1); }
+.k .f-base { border-top: 1px solid var(--line); }
+.k .made { display: inline-flex; align-items: center; gap: 7px; color: var(--t1); transition: opacity .16s var(--ease); }
+.k .made:hover { opacity: .8; }
+.k .made > span { color: var(--t3); }
+.k .made .heart { font-size: 13px; line-height: 1; }
+.k .made svg.bb { display: block; width: auto; height: 11px; }
+.k .f-base .in { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 20px; padding-bottom: 20px; font-size: 13px; color: var(--t3); }
+.k { min-height: 100vh; display: flex; flex-direction: column; }
+.k > main { flex: 1 0 auto; }
+.k .menu { display: none; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: var(--btn2-bg); color: var(--btn2-ink); box-shadow: inset 0 0 0 1px var(--line-2); font: 500 14px "Hanken Grotesk", sans-serif; cursor: pointer; }
+.k .menu svg { width: 16px; height: 16px; }
+@media (max-width: 1100px) {
+  .k .menu { display: inline-flex; }
+  .k .nav { display: none; }
+  .k .hdr .nav { display: none; }
+  .k .copy { padding-top: 136px; }
+  .k .copy h1 { font-size: 60px; }
+  .k .svc-grid, .k .ab-grid, .k .ops-head, .k .ops-body { grid-template-columns: 1fr; gap: 40px; }
+  .k .qgrid { grid-template-columns: 1fr; }
+  .k .q + .q { border-left: 0; border-top: 1px solid var(--line); }
+  .k .f-grid { grid-template-columns: 1fr 1fr; }
+  .k .item { grid-template-columns: 72px 1fr 20px; }
+  .k .item p { grid-column: 2 / 3; }
+}
+@media (max-width: 680px) {
+  .k .hero { height: 940px; }
+  .k .copy p { font-size: 17px; line-height: 28px; }
+  .k .hdr .hr { gap: 8px; padding-left: 8px; }
+  .k .langs a { padding: 8px 4px 6px; }
+  .k .in { padding-left: 24px; padding-right: 24px; }
+  .k .brand small, .k .hr .btn { display: none; }
+  .k .copy { padding-top: 120px; }
+  .k .copy h1 { font-size: 40px; }
+  .k .h2 { font-size: 36px; }
+  .k .fig { font-size: 80px; }
+  .k .f-grid { grid-template-columns: 1fr; }
+  .k .nrow { grid-template-columns: 1fr 20px; }
+  .k .nrow .tag { grid-column: 1 / -1; }
+  .k .note { left: 24px; right: 24px; flex-direction: column; align-items: start; }
+  .k .note .coords { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k .copy > * { animation: none; }
+  .k .pp { display: none; }
+  .k .btn, .k .go, .k .nav a { transition: none; }
+}
+.k.day .hero { height: auto; overflow: visible; background: #fafaf4; }
+.k .hero::after { content: none; }
+.k .stage { position: relative; height: 920px; overflow: hidden; background: linear-gradient(180deg, #f1f4f5 0, #fafaf4 300px); }
+.k .stage.pin { position: sticky; top: 0; }
+.k .film { position: absolute; left: 0; top: 0; will-change: transform; background: url(media/hero-poster.jpg?v=6) center / cover no-repeat; }
+.k .film .vid + .vid { position: absolute; inset: 0; opacity: 0; }
+.k .film .vid { display: block; width: 100%; height: 100%; object-fit: cover; background: none; }
+.k .film .glow { position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 220px; background: linear-gradient(90deg, rgb(247, 235, 213) 0%, rgb(250, 239, 221) 10%, rgb(249, 246, 230) 21%, rgb(250, 250, 238) 33%, rgb(249, 250, 244) 47%, rgb(250, 252, 249) 60%, rgb(251, 253, 252) 72%, rgb(249, 250, 245) 86%, rgb(251, 249, 236) 100%); -webkit-mask-image: linear-gradient(0deg, #000, transparent); mask-image: linear-gradient(0deg, #000, transparent); }
+.k .stage .copy { padding-top: 120px; gap: 20px; will-change: transform, opacity; }
+.k .stage .copy h1 { font-size: 68px; max-width: 860px; }
+@media (max-width: 1100px) { .k .stage .copy h1 { font-size: 56px; } }
+@media (max-width: 680px) { .k .stage .copy { padding-top: 112px; } .k .stage .copy h1 { font-size: 38px; } }
+.k .film .glow { display: none; }
+.k .film { -webkit-mask-image: linear-gradient(180deg, transparent 4.8%, #000 25%); mask-image: linear-gradient(180deg, transparent 4.8%, #000 25%); }
+.k .c-fly { background: #f4efe4; padding: 56px 0 0; }
+.k .c-fly .row { display: grid; grid-template-columns: 220px repeat(3, 1fr); background: #fff; }
+.k .c-fly .lab { padding: 28px; background: #1b1a33; color: #fff; font-size: 22px; line-height: 1.2; letter-spacing: -.01em; display: flex; align-items: flex-end; }
+.k .c-fly a { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 168px; padding: 28px; border-left: 1px solid #e6dfd0; transition: background-color .2s var(--ease), color .2s var(--ease); }
+.k .c-fly a b { display: flex; justify-content: space-between; align-items: center; font-size: 22px; font-weight: 500; letter-spacing: -.01em; color: var(--t1); }
+.k .c-fly a small { font-size: 14px; line-height: 22px; color: var(--t2); }
+.k .c-fly a:hover { background: #244aa5; }
+.k .c-fly a:hover b, .k .c-fly a:hover small { color: #fff; }
+.k .c-fly .go { width: 18px; height: 18px; }
+.k .c-serv { background: #f4efe4; padding: 120px 0 128px; }
+.k .c-serv .top { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; }
+.k .c-tiles { margin-top: 56px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.k .c-tile { display: flex; flex-direction: column; background: #fff; }
+.k .c-tile .art { position: relative; height: 220px; overflow: hidden; }
+.k .c-tile .art svg { display: block; width: 100%; height: 100%; transition: transform .5s var(--ease); }
+.k .c-tile:hover .art svg { transform: scale(1.05); }
+.k .c-tile .art b { position: absolute; left: 20px; top: 18px; font-size: 18px; font-weight: 600; color: #fff; letter-spacing: .02em; }
+.k .c-tile .tx { padding: 24px 24px 28px; }
+.k .c-tile h3 { font-size: 22px; font-weight: 500; line-height: 1.25; letter-spacing: -.01em; color: var(--t1); }
+.k .c-tile p { margin-top: 10px; font-size: 15px; line-height: 24px; color: var(--t2); }
+.k .c-blue { background: #244aa5; color: #fff; padding: 120px 0 0; overflow: hidden; }
+.k .c-blue .in { display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; align-items: end; }
+.k .c-blue .txt { padding-bottom: 120px; }
+.k .c-blue .mono { color: #f0c873; }
+.k .c-blue h2 { margin-top: 20px; font-size: 56px; font-weight: 400; line-height: 1.05; letter-spacing: -.03em; }
+.k .c-blue p { margin-top: 24px; font-size: 17px; line-height: 28px; color: #d6def2; max-width: 28rem; }
+.k .c-blue .sp { margin-top: 40px; display: flex; gap: 48px; font-size: 14px; color: #d6def2; }
+.k .c-blue .sp b { display: block; font-size: 32px; font-weight: 500; color: #fff; letter-spacing: -.02em; }
+.k .c-arcs { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: end; }
+.k .c-arcs::before { content: ""; position: absolute; left: 16.66%; right: 16.66%; bottom: 374px; border-top: 2px dashed rgba(255, 255, 255, .45); clip-path: inset(0 calc(100% - var(--level, 1) * 100%) 0 0); }
+.k .c-arc { position: relative; text-align: center; }
+.k .c-arc b { display: block; font-size: 28px; font-weight: 500; letter-spacing: -.02em; }
+.k .c-arc span { display: block; margin: 4px 0 20px; color: #d6def2; }
+.k .c-arc i { position: relative; display: block; margin: 0 auto; width: 100%; border-radius: 999px 999px 0 0; background: #3a62c2; }
+.k .c-arc i::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 170px; background: inherit; }
+.k .c-arc.now i { background: #f0c873; }
+.k .c-about { background: #1b1a33; color: #f1f0f8; padding: 120px 0 0; overflow: hidden; }
+.k .c-about .in { display: grid; grid-template-columns: 1fr 1.25fr; gap: 88px; align-items: end; }
+.k .c-about .ph { position: relative; }
+.k .c-about .arch { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 999px 999px 0 0; background: #4d6891; }
+.k .c-about .im { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 2 / 3; background: url("media/tower.jpg?v=4") center / cover no-repeat; }
+.k .c-about .lamp { position: absolute; left: 50.6%; top: 27.7%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: #ff5a3c; box-shadow: 0 0 14px 5px rgba(255, 90, 60, .75); animation: lamp 2.8s ease-in-out infinite; }
+.k .c-about .rings { position: absolute; left: 50%; top: 29%; width: 220%; transform: translate(-50%, -50%); pointer-events: none; }
+.k .c-about .rings g { stroke-opacity: .11; }
+.k .c-about .ping { stroke-width: 1.5; animation: ping 5.6s cubic-bezier(.2, .5, .4, 1) infinite; }
+@keyframes lamp { 0%, 100% { opacity: .15; } 12% { opacity: 1; } 45% { opacity: .15; } }
+@keyframes ping { 0% { transform: scale(.25); opacity: 0; } 15% { opacity: .7; } 80%, 100% { transform: scale(1); opacity: 0; } }
+.k .c-about .tx { position: relative; z-index: 1; padding-bottom: 104px; }
+.k .c-about h2 { font-size: 56px; font-weight: 400; line-height: 1.05; letter-spacing: -.03em; max-width: 12em; }
+.k .c-about .since { margin-top: 48px; display: flex; align-items: center; gap: 28px; font-size: 20px; line-height: 28px; }
+.k .c-about .since b { font-size: 88px; font-weight: 400; line-height: 1; letter-spacing: -.04em; color: #f0c873; }
+.k .c-about .since span { max-width: 13em; }
+.k .c-about .scope { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 32px; }
+.k .c-about h3 { grid-column: 1 / -1; font-size: 15px; font-weight: 500; }
+.k .c-about .scope p { padding-top: 16px; border-top: 1px solid rgba(241, 240, 248, .28); font-size: 16px; line-height: 26px; color: #c9c8de; }
+.k .c-about .cta { margin-top: 40px; display: inline-flex; gap: 10px; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; background: #f0c873; color: #1b1a33; font-size: 15px; font-weight: 500; transition: background-color .2s var(--ease); }
+.k .c-about .cta:hover { background: #fff; }
+.k .c-about .cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.k .c-about .go { width: 16px; height: 16px; }
+@media (prefers-reduced-motion: reduce) { .k .c-about .lamp, .k .c-about .ping { animation: none; } .k .c-about .ping { opacity: 0; } }
+.k .c-ask { background: #d6aa55; color: #1b1a33; padding: 64px 0; overflow: hidden; }
+.k .c-ask .in { display: grid; grid-template-columns: 1fr 1.25fr; gap: 88px; }
+.k .c-ask .say { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+.k .c-ask h2 { font-size: 44px; font-weight: 400; line-height: 1.05; letter-spacing: -.03em; max-width: 8em; }
+.k .c-ask .trip { display: block; width: 100%; max-width: 240px; overflow: visible; }
+.k .c-ask .trip .fly { offset-path: path("M4 176 C 120 176, 190 150, 250 100 S 350 24, 404 16"); offset-distance: 100%; offset-rotate: auto; }
+.k .c-ask .box { align-self: start; border-bottom: 1px solid rgba(27, 26, 51, .35); }
+.k .c-ask .box a { position: relative; display: grid; grid-template-columns: 7em 1fr 40px; align-items: center; gap: 20px; min-height: 72px; padding: 12px 0; border-top: 1px solid rgba(27, 26, 51, .35); }
+.k .c-ask .box a > * { position: relative; transition: color .25s var(--ease), transform .35s var(--ease), background-color .25s var(--ease); }
+.k .c-ask .box a::before { content: ""; position: absolute; inset: -1px -24px; background: #1b1a33; clip-path: inset(100% 0 0 0); transition: clip-path .35s var(--ease); }
+.k .c-ask .box span { font-size: 15px; }
+.k .c-ask .box b { font-size: 24px; font-weight: 400; line-height: 1.2; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.k .c-ask .box i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #1b1a33; color: #f0c873; }
+.k .c-ask .box .go { width: 16px; height: 16px; }
+@media (hover: hover) {
+  .k .c-ask .box a:hover::before { clip-path: inset(0); }
+  .k .c-ask .box a:hover b { color: #fff; }
+  .k .c-ask .box a:hover span { color: #f0c873; }
+  .k .c-ask .box a:hover i { background: #f0c873; color: #1b1a33; transform: translateX(4px); }
+}
+.k .c-ask .box a:focus-visible { outline: 2px solid #1b1a33; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .k .c-ask .box a > *, .k .c-ask .box a::before { transition: none; } }
+@media (max-width: 1100px) {
+  .k .c-fly .row { grid-template-columns: 1fr 1fr 1fr; }
+  .k .c-fly .lab { grid-column: 1 / -1; }
+  .k .c-fly a:first-of-type { border-left: 0; }
+  .k .c-tiles { grid-template-columns: 1fr 1fr; }
+  .k .c-blue h2 { font-size: 44px; }
+  .k .c-about .in { gap: 48px; }
+  .k .c-about h2 { font-size: 44px; }
+  .k .c-about .since { gap: 20px; margin-top: 36px; font-size: 18px; line-height: 26px; }
+  .k .c-about .since b { font-size: 64px; }
+  .k .c-about .scope { grid-template-columns: 1fr; margin-top: 32px; }
+  .k .c-about .tx { padding-bottom: 72px; }
+  .k .c-ask { padding: 56px 0; }
+  .k .c-ask .in { grid-template-columns: 1fr 1.35fr; gap: 48px; }
+  .k .c-ask h2 { font-size: 38px; }
+  .k .c-ask .box a { grid-template-columns: 1fr 40px; gap: 0 16px; }
+  .k .c-ask .box b { grid-row: 2; font-size: 21px; }
+  .k .c-ask .box i { grid-area: 1 / 2 / 3 / 3; }
+}
+@media (max-width: 760px) {
+  .k .c-fly { padding-top: 32px; }
+  .k .c-fly .row { grid-template-columns: 1fr; }
+  .k .c-fly a { border-left: 0; border-top: 1px solid #e6dfd0; min-height: 0; gap: 12px; padding: 22px 24px; }
+  .k .c-serv { padding: 72px 0 80px; }
+  .k .c-serv .top { grid-template-columns: 1fr; gap: 20px; }
+  .k .c-tiles { grid-template-columns: 1fr; margin-top: 36px; }
+  .k .c-tile .art { height: 190px; }
+  .k .c-blue { padding-top: 80px; }
+  .k .c-blue .in { grid-template-columns: 1fr; gap: 56px; }
+  .k .c-blue .txt { padding-bottom: 0; }
+  .k .c-blue h2 { font-size: 36px; }
+  .k .c-blue .sp { gap: 32px; }
+  .k .c-arcs { gap: 10px; }
+  .k .c-arc b { font-size: 18px; }
+  .k .c-about { padding-top: 80px; }
+  .k .c-about .in { grid-template-columns: 1fr; gap: 56px; }
+  .k .c-about .tx { order: -1; padding-bottom: 0; }
+  .k .c-about .ph { width: min(100%, 420px); margin: 0 auto; }
+  .k .c-about h2 { font-size: 36px; }
+  .k .c-ask { padding: 48px 0; }
+  .k .c-ask .in { grid-template-columns: 1fr; gap: 24px; }
+  .k .c-ask h2 { font-size: 32px; }
+  .k .c-ask .trip { display: none; }
+  .k .c-ask .box b { font-size: 20px; }
+}
+.k .ill { display: block; width: 100%; height: 100%; }
+.k .c-tile .art b { text-shadow: none; }
+.k .c-tile:nth-child(n+3) .art b { color: #1b1a33; }
+.k .ill-fly { offset-rotate: 0deg; animation: ill-path 14s linear infinite; }
+.k .ill-a1 { offset-path: path("M196 -10 L168 97"); animation-duration: 9s; }
+.k .ill-a2 { offset-path: path("M330 196 C 250 190, 210 150, 150 168 S 40 150, -20 96"); animation-duration: 16s; }
+.k .ill-a3 { offset-path: path("M-10 40 C 60 46, 120 30, 330 58"); animation-duration: 22s; animation-delay: -6s; }
+@keyframes ill-path { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.k .ill-ring { transform-box: fill-box; transform-origin: center; animation: ill-ring 2.4s ease-out infinite; }
+@keyframes ill-ring { from { transform: scale(.6); opacity: .9; } to { transform: scale(2.2); opacity: 0; } }
+@keyframes ill-spin { to { transform: rotate(360deg); } }
+.k .ill-route { stroke-dasharray: 100; animation: ill-draw 7s cubic-bezier(.45, 0, .2, 1) infinite; }
+@keyframes ill-draw { 0% { stroke-dashoffset: 100; } 60%, 100% { stroke-dashoffset: 0; } }
+.k .ill-dot { offset-path: path("M34 204 L92 176 L138 128 L186 112 L228 78"); animation: ill-dot 7s cubic-bezier(.45, 0, .2, 1) infinite; }
+@keyframes ill-dot { 0% { offset-distance: 0%; opacity: 0; } 6% { opacity: 1; } 60% { offset-distance: 100%; opacity: 1; } 85%, 100% { offset-distance: 100%; opacity: 0; } }
+.k .ill-rose { transform-origin: 274px 192px; animation: ill-rose 9s ease-in-out infinite alternate; }
+@keyframes ill-rose { from { transform: rotate(-14deg); } to { transform: rotate(22deg); } }
+.k .ill-iso { stroke-dasharray: 10 7; animation: ill-flow 3.4s linear infinite; }
+.k .ill-i2 { animation-duration: 4.2s; }
+.k .ill-i3 { animation-duration: 3.8s; }
+.k .ill-i4 { animation-duration: 4.8s; }
+@keyframes ill-flow { to { stroke-dashoffset: -34; } }
+.k .ill-sun { transform-origin: 246px 62px; animation: ill-spin 40s linear infinite; }
+.k .ill-cloud { animation: ill-drift 9s ease-in-out infinite alternate; }
+@keyframes ill-drift { from { transform: translateX(-10px); } to { transform: translateX(12px); } }
+.k .ill-rain { animation: ill-rain 1.3s linear infinite; }
+.k .ill-r2 { animation-delay: -.45s; }
+.k .ill-r3 { animation-delay: -.9s; }
+@keyframes ill-rain { 0% { transform: translate(3px, -8px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(-5px, 14px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .k .ill * { animation: none !important; }
+  .k .ill-a1 { offset-distance: 62%; } .k .ill-a2 { offset-distance: 40%; } .k .ill-a3 { offset-distance: 55%; }
+  .k .ill-dot { offset-distance: 100%; }
+}
+.k .c-tile .art:has(.cns) { background: #1d3b8a; }
+.k .cns { position: absolute; left: 50%; top: 0; height: 100%; aspect-ratio: 1; transform: translateX(-45%); transition: scale .5s var(--ease); }
+.k .c-tile:hover .cns { scale: 1.05; }
+.k .c-tile .art .cns svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transition: none; }
+.k .c-tile:hover .art .cns svg { transform: none; }
+.k .cns-beam { position: absolute; left: 50%; top: 50%; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; background: conic-gradient(from 0deg, rgba(46,196,230,0) 0 62%, rgba(46,196,230,.62) 99.4%, #d6f7ff 99.5% 100%); animation: cns-turn 6s linear infinite; }
+@keyframes cns-turn { to { transform: rotate(360deg); } }
+.k .cns-lit { position: absolute; inset: 0; border-radius: 50%; -webkit-mask-image: conic-gradient(from 0deg, transparent 0 35%, #000 97%); mask-image: conic-gradient(from 0deg, transparent 0 35%, #000 97%); animation: cns-turn 6s linear infinite; }
+.k .cns-lit svg { animation: cns-turn 6s linear infinite reverse; }
+.k .cns-reply { opacity: 0; transform-box: fill-box; transform-origin: center; animation: cns-reply linear infinite; }
+@keyframes cns-reply { 0% { opacity: 1; transform: scale(.5); } 5% { opacity: .85; } 10% { opacity: 0; transform: scale(1.7); } 100% { opacity: 0; transform: scale(1.7); } }
+.k .cns-go { offset-distance: 58%; animation: cns-go linear infinite; }
+@keyframes cns-go { 0% { offset-distance: 0%; opacity: 0; } 5%, 95% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+.k .cns-tr { opacity: 0; animation: cns-tr linear infinite; }
+@keyframes cns-tr { 0% { opacity: .9; } 26%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .k .cns * { animation: none !important; }
+  .k .cns-beam, .k .cns-lit { transform: rotate(62deg); } .k .c-tile .art .cns-lit svg { transform: rotate(-62deg); }
+  .k .cns-still { opacity: .9; }
+}
+.k .brand { gap: 14px; color: var(--t1); }
+.k .hdr .brand { color: #15488f; }
+.k .brand svg { flex: none; fill: currentColor; }
+.k .logo { height: 84px; aspect-ratio: 154.8 / 82.8; }
+.k .hdr .logo { position: relative; top: 8px; }
+.k .ftr .logo { height: 148px; color: #fff; }
+.k .mark { height: 54px; aspect-ratio: 85.4 / 82.8; }
+.k .word { height: 20px; aspect-ratio: 56.8 / 17.1; }
+@media (min-width: 681px) { .k .hdr .brand .mark, .k .hdr .brand .word { display: none; } }
+@media (max-width: 680px) { .k .brand { gap: 10px; } .k .hdr .brand .logo { display: none; } .k .ftr .logo { height: 128px; } }
+@media (max-width: 380px) { .k .hdr .in { gap: 10px; padding-left: 16px; padding-right: 16px; } .k .hdr .brand { gap: 8px; } .k .hdr .mark { height: 46px; } .k .hdr .word { height: 17px; } }
+.k .nm-btn { display: inline-flex; align-items: center; gap: 6px; height: 48px; margin: 0 -4px; padding: 0 4px; border: 0; background: none; color: var(--hdr-t2); font: inherit; cursor: pointer; }
+.k .nm-btn svg { width: 10px; height: 10px; transition: transform .3s var(--ease); }
+.k .nm-btn[aria-expanded="true"] { color: #244aa5; }
+.k .nm-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.k .hdr .nav { align-items: center; }
+.k .hdr .in { position: relative; z-index: 2; }
+.k .hdr .brand { transition: color .3s var(--ease); }
+.k .nm { position: absolute; left: 0; right: 0; top: 0; z-index: 1; visibility: hidden; transition: visibility 0s .24s; }
+.k .nm.open { visibility: visible; transition-delay: 0s; }
+.k .nm a { color: inherit; }
+.k .nm-all { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 500; }
+.k .nm-all .go { width: 16px; height: 16px; transition: transform .25s var(--ease); }
+.k .nm-all:hover .go { transform: translateX(4px); }
+.k .nm-veil { position: absolute; left: 0; right: 0; top: 0; height: 200vh; background: #1b1a33; opacity: 0; pointer-events: none; transition: opacity .24s linear; }
+.k .nm.open .nm-veil { opacity: .32; }
+@media (max-width: 1100px) { .k .nm, .k .nm-btn { display: none; } }
+.k .nr-scope { position: absolute; }
+.k .nr-scope svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+@property --beam { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+.k .nr-scope { --beam: var(--a); transition: --beam var(--t, .8s) cubic-bezier(.3, .8, .3, 1); }
+.k .nr-beam { transform: rotate(var(--beam)); }
+.k .nr-beam { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgba(46, 196, 230, 0) 0 70%, rgba(46, 196, 230, .5) 99.4%, #d6f7ff 99.5% 100%); }
+.k .nr-lit { position: absolute; inset: 0; border-radius: 50%; -webkit-mask-image: conic-gradient(from var(--beam), transparent 0 45%, #000 97%); mask-image: conic-gradient(from var(--beam), transparent 0 45%, #000 97%); }
+.k .nr-row { opacity: 0; transition: opacity .2s; }
+.k .nm.open .nr-row { opacity: 1; transition: opacity .3s linear var(--d); }
+.k .nr-row b { display: block; font-weight: 400; color: var(--dim); transition: color .3s var(--ease); }
+.k .nr-row.on b { color: var(--ink); }
+.k .nr-row .hd { display: flex; align-items: center; gap: 12px; height: 20px; font-size: 14px; font-weight: 500; color: var(--cat); transition: color .3s; }
+.k .nr-row.on .hd { color: var(--gold); }
+.k .nr-row .ln { height: 1px; background: var(--line-c); transition: background-color .3s; }
+.k .nr-row.on .ln { background: var(--gold); box-shadow: 0 .5px 0 .25px var(--gold); }
+.k .nr-spot { position: absolute; width: 0; height: 0; color: var(--pl); transition: color .3s; }
+.k .nr-row.on .nr-spot { color: var(--gold); }
+.k .nr-spot svg { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; overflow: visible; }
+.k .nr-ping { opacity: 0; } .k .nr-row.on .nr-ping { animation: nr-ping 1.1s var(--ease) .35s both; }
+.k .nr-lock { opacity: 0; transition: opacity .3s; } .k .nr-row.on .nr-lock { opacity: 1; transition-delay: .35s; }
+@keyframes nr-ping { 0% { transform: scale(.7); opacity: 1; } 100% { transform: scale(2.4); opacity: 0; } }
+.k .nr-card { position: relative; border-radius: 14px; opacity: 0; clip-path: inset(0 0 100% 0 round 14px); transition: clip-path .22s cubic-bezier(.4, 0, .6, 1), opacity .1s .12s; }
+.k .nm.open .nr-card { opacity: 1; clip-path: inset(0 0 0 0 round 14px); transition: clip-path .5s var(--ease), opacity .01s; }
+@media (prefers-reduced-motion: reduce) { .k .nr-scope, .k .nr-card, .k .nm.open .nr-card, .k .nm.open .nr-row { transition: none; } .k .nr-row.on .nr-ping { animation: none; } }
+.k .nm-c { top: 80px; }
+.k .nm-c .nr-card { --ink: #1b1a33; --dim: #4b4a63; --cat: #244aa5; --gold: #8a6620; --pl: #244aa5; --line-c: rgba(36, 74, 165, .3); --bg-c: #fff; width: 568px; height: 264px; margin: 0 auto; left: 74px; background: #fff; box-shadow: 0 0 0 1px rgba(27, 26, 51, .07), 0 20px 48px rgba(27, 26, 51, .14); }
+.k .nm-c.open .nr-card { clip-path: inset(-20px -60px -80px round 14px); }
+.k .nm-c .nm-veil { top: -80px; height: 470px; background: linear-gradient(#f4f6f6 0 72%, rgba(244, 246, 246, 0)); }
+.k .nm-c.open .nm-veil { opacity: .88; }
+.k .nm-c .nr-beam, .k .mm-in .nr-beam { background: conic-gradient(from 0deg, rgba(36, 140, 200, 0) 0 70%, rgba(36, 140, 200, .34) 99.3%, #15488f 99.4% 100%); }
+.k .nm-c .nr-row { position: absolute; left: 0; right: 0; height: 66px; }
+.k .nm-c .nr-row a { display: flow-root; height: 100%; padding-left: 236px; }
+.k .nm-c .nr-row a::before { content: ""; position: absolute; left: 228px; right: 10px; top: 0; bottom: 0; border-radius: 8px; background: #eef3fa; opacity: 0; transition: opacity .2s; }
+.k .nm-c .nr-row a:hover::before { opacity: 1; }
+.k .nm-c .nr-row a > * { position: relative; }
+.k .nm-c .hd { margin-top: 9px; font-size: 13px; height: 18px; }
+.k .nm-c .nr-row.on .hd { color: var(--cat); }
+.k .nm-c .nr-row b { font-size: 16px; font-weight: 500; line-height: 24px; letter-spacing: -.005em; margin-top: 1px; }
+.k .nm-c .ln { position: absolute; top: 33px; }
+.k .nm-c .nr-row.on .ln { background: #d6aa55; box-shadow: 0 .5px 0 .25px #d6aa55; }
+.k .nm-c .nr-row.on .nr-spot { color: #a87415; }
+.k .nm-c .nm-all { position: absolute; left: 236px; bottom: 4px; color: #244aa5; }
+.k .mm { display: none; position: absolute; left: 0; right: 0; top: 0; z-index: 1; visibility: hidden; transition: visibility 0s .24s; }
+.k .mm.open { visibility: visible; transition-delay: 0s; }
+.k .mm-veil { position: absolute; left: 0; right: 0; top: 0; height: 200vh; background: #f4f6f6; opacity: 0; pointer-events: none; transition: opacity .24s linear; }
+.k .mm.open .mm-veil { opacity: .9; }
+.k .mm-card { position: absolute; top: 84px; right: 32px; width: 420px; max-height: calc(100vh - 100px); max-height: calc(100svh - 100px); overflow: hidden auto; overscroll-behavior: contain; padding: 8px 20px 20px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(27, 26, 51, .07), 0 20px 48px rgba(27, 26, 51, .14); opacity: 0; transform: translateY(-10px); transition: opacity .2s, transform .24s; }
+.k .mm.open .mm-card { opacity: 1; transform: none; transition: opacity .25s, transform .45s var(--ease); }
+.k .mm-l { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 54px; padding: 0; border: 0; border-top: 1px solid rgba(27, 26, 51, .1); background: none; color: #1b1a33; font: 500 19px "Hanken Grotesk", sans-serif; text-align: left; cursor: pointer; }
+.k .mm-l:first-child { border-top: 0; }
+.k .mm-news svg { width: 16px; height: 16px; transition: transform .3s var(--ease); }
+.k .mm-news[aria-expanded="true"] { color: #244aa5; } .k .mm-news[aria-expanded="true"] svg { transform: rotate(180deg); }
+.k .mm-n { display: grid; grid-template-rows: 0fr; margin: 0 -20px; visibility: hidden; transition: grid-template-rows .4s var(--ease), visibility 0s .4s; }
+.k .mm-n.open { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .5s var(--ease); }
+.k .mm-in { --ink: #1b1a33; --dim: #1b1a33; --cat: #244aa5; --gold: #8a6620; --pl: #244aa5; --line-c: rgba(36, 74, 165, .3); --bg-c: #fff; position: relative; min-height: 0; overflow: hidden; }
+.k .mm-in::after { content: ""; display: block; height: 284px; }
+.k .mm-in .nr-row { position: absolute; left: 0; right: 0; height: 76px; }
+.k .mm-n.open .nr-row { opacity: 1; transition: opacity .3s linear var(--d); }
+.k .mm-in .nr-row a { display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 0 20px 0 130px; color: inherit; }
+.k .mm-in .hd { height: 18px; font-size: 13px; } .k .mm-in .nr-row.on .hd { color: var(--cat); }
+.k .mm-in .nr-row b { margin-top: 2px; font-size: 16px; font-weight: 500; line-height: 20px; text-wrap: balance; }
+.k .mm-in .ln { position: absolute; top: 38px; }
+.k .mm-in .nr-row.on .ln { background: #d6aa55; box-shadow: 0 .5px 0 .25px #d6aa55; } .k .mm-in .nr-row.on .nr-spot { color: #a87415; }
+.k .mm-in .nm-all { position: absolute; left: 130px; bottom: 6px; color: #244aa5; }
+.k .mm-c { width: 100%; justify-content: center; margin-top: 12px; }
+.k .menu .x { display: none; } .k .menu[aria-expanded="true"] .x { display: block; } .k .menu[aria-expanded="true"] .b { display: none; }
+.k .menu span { min-width: 38px; }
+@media (max-width: 1100px) { .k .mm { display: block; } }
+@media (min-width: 681px) { .k .mm-c { display: none; } .k .mm-card { padding-bottom: 8px; } }
+@media (max-width: 680px) { .k .mm-card { left: 16px; right: 16px; width: auto; } }
+@media (prefers-reduced-motion: reduce) { .k .mm-card, .k .mm.open .mm-card, .k .mm-n, .k .mm-n.open, .k .mm-n.open .nr-row { transition: none; transform: none; } }
+.k .c-fly { background: #1b1a33; padding: 0; }
+.k .c-fly .row { grid-template-columns: 260px repeat(3, 1fr); background: none; }
+.k .c-fly .lab { position: relative; background: none; padding: 40px 32px 40px 0; font-size: 30px; font-weight: 300; line-height: 1.1; letter-spacing: -.02em; align-items: center; }
+.k .c-fly .lab::before { content: ""; position: absolute; left: 0; top: 40px; width: 32px; height: 2px; background: #d6aa55; }
+.k .c-fly a { position: relative; min-height: 188px; padding: 40px 32px; border-left: 1px solid rgba(241, 240, 248, .16); }
+.k .c-fly a::before { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 100%; background: #d6aa55; transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+.k .c-fly a:hover::before { transform: scaleX(1); }
+.k .c-fly a b { font-size: 24px; font-weight: 400; line-height: 1.2; color: #fff; gap: 16px; align-items: flex-start; }
+.k .c-fly a b .go { flex: none; margin-top: -8px; }
+.k .c-fly a small { font-size: 15px; line-height: 24px; color: #b9b8d0; max-width: 20rem; }
+.k .c-fly a:hover { background: #26254a; }
+.k .c-fly a:hover small { color: #dcdbee; }
+.k .c-fly .go { box-sizing: content-box; width: 16px; height: 16px; padding: 12px; border-radius: 50%; color: #d6aa55; box-shadow: inset 0 0 0 1px rgba(241, 240, 248, .35); transition: background-color .25s var(--ease), color .25s var(--ease), transform .25s var(--ease); }
+.k .c-fly a:hover .go { background: #d6aa55; color: #1b1a33; box-shadow: none; transform: rotate(-45deg); }
+@media (max-width: 1100px) {
+  .k .c-fly .row { grid-template-columns: 1fr 1fr 1fr; }
+  .k .c-fly .lab { padding: 36px 0 12px; }
+  .k .c-fly .lab::before { top: 24px; }
+  .k .c-fly a:first-of-type { padding-left: 0; }
+}
+@media (max-width: 760px) {
+  .k .c-fly { padding-top: 0; }
+  .k .c-fly .row { grid-template-columns: 1fr; }
+  .k .c-fly .lab { font-size: 24px; }
+  .k .c-fly a { border-left: 0; border-top: 1px solid rgba(241, 240, 248, .16); min-height: 0; padding: 24px 0; }
+}
+</style>
+<div class="k {{ modeCls }}" data-default-mode="day" style="position: relative; width: 100%; background: var(--bg); color: var(--t1); font-family: 'Hanken Grotesk', 'Segoe UI', sans-serif; font-size: 16px; line-height: 1.5; color-scheme: var(--scheme);">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kans-word" viewBox="150.2 152.7 56.8 17.1"><path d="M157.97 160.12L163.5 153.11L158.2 153.11L154.57 158.18L154.57 153.11L150.34 153.11L150.34 169.43L154.57 169.43L154.57 164.43L155.35 163.44L158.65 169.43L163.72 169.43L157.97 160.12M178.89 169.43L173.65 153.11L169.42 153.11L164.18 169.43L168.58 169.43L169.42 166.18L173.66 166.18L174.49 169.43L178.89 169.43M170.37 162.48L171.54 157.94L172.71 162.48L170.37 162.48M193.25 169.43L193.25 153.11L189.02 153.11L189.02 161.37L184.39 153.11L180.18 153.11L180.18 169.43L184.41 169.43L184.41 161.58L188.8 169.43L193.25 169.43M194.82 164.4C194.82 167.87 197.36 169.71 201.15 169.71C205.34 169.71 206.87 167.16 206.87 164.73C206.87 162.08 206.04 160.2 201.79 159.25C199.21 158.68 199.11 158.24 199.11 157.53C199.11 157.06 199.44 156.51 200.56 156.51C201.66 156.51 202.25 156.86 202.25 158.09L206.26 158.09C206.26 154.76 204.26 152.83 200.56 152.83C196.84 152.83 195 154.76 195 157.85C195 161.2 197.02 162.31 200.36 163.28C202.1 163.78 202.79 163.81 202.79 164.74C202.79 165.51 202.07 165.9 200.96 165.9C199.18 165.9 198.83 165.45 198.83 164.4L194.82 164.4"/></symbol><symbol id="kans-mark" viewBox="52.2 120.6 85.4 82.8"><path d="M88.99 200.04C89.36 200.14 89.58 200.53 89.48 200.9C89.37 201.27 88.99 201.49 88.61 201.39C86.93 200.91 85.29 200.33 83.7 199.66C82.09 198.97 80.53 198.19 79.02 197.31C78.69 197.11 78.58 196.68 78.78 196.35C78.97 196.02 79.4 195.91 79.73 196.1C81.17 196.95 82.68 197.7 84.24 198.37C85.78 199.02 87.36 199.58 88.99 200.04M135.28 153.41C135.19 153.04 135.43 152.66 135.8 152.57C136.18 152.48 136.55 152.72 136.64 153.1C136.82 153.86 136.98 154.64 137.11 155.44C137.24 156.22 137.35 157.01 137.43 157.81C137.47 158.19 137.19 158.54 136.8 158.58C136.42 158.62 136.08 158.34 136.04 157.95C135.96 157.19 135.86 156.42 135.73 155.67C135.6 154.92 135.45 154.16 135.28 153.41M53.71 153.34C53.64 153.72 53.28 153.97 52.9 153.91C52.52 153.84 52.26 153.48 52.33 153.1C52.47 152.3 52.64 151.5 52.82 150.7C53.01 149.89 53.21 149.1 53.43 148.34C53.54 147.96 53.92 147.75 54.3 147.85C54.67 147.96 54.88 148.35 54.78 148.72C54.56 149.49 54.36 150.25 54.18 151.01C54.01 151.77 53.85 152.55 53.71 153.34M97.00 158.77H102.70V164.47H97.00ZM99.85 152.55C102.35 152.55 104.62 153.57 106.26 155.21C107.9 156.85 108.91 159.11 108.91 161.62C108.91 164.12 107.9 166.39 106.26 168.03C104.62 169.67 102.35 170.68 99.85 170.68C97.35 170.68 95.08 169.67 93.44 168.03C91.8 166.39 90.79 164.12 90.79 161.62C90.79 159.11 91.8 156.85 93.44 155.21C95.08 153.57 97.35 152.55 99.85 152.55M105.18 156.29C103.81 154.93 101.93 154.08 99.85 154.08C97.77 154.08 95.89 154.93 94.52 156.29C93.16 157.65 92.32 159.54 92.32 161.62C92.32 163.7 93.16 165.58 94.52 166.94C95.89 168.31 97.77 169.15 99.85 169.15C101.93 169.15 103.81 168.31 105.18 166.94C106.54 165.58 107.38 163.7 107.38 161.62C107.38 159.54 106.54 157.65 105.18 156.29M99.85 145.37C104.34 145.37 108.4 147.19 111.34 150.13C114.27 153.07 116.09 157.13 116.09 161.62C116.09 166.1 114.27 170.16 111.34 173.1C108.4 176.04 104.34 177.86 99.85 177.86C95.37 177.86 91.3 176.04 88.37 173.1C85.43 170.16 83.61 166.1 83.61 161.62C83.61 157.13 85.43 153.07 88.37 150.13C91.3 147.19 95.37 145.37 99.85 145.37M110.25 151.21C107.59 148.55 103.91 146.9 99.85 146.9C95.79 146.9 92.11 148.55 89.45 151.21C86.78 153.88 85.14 157.55 85.14 161.62C85.14 165.68 86.78 169.36 89.45 172.02C92.11 174.68 95.79 176.33 99.85 176.33C103.91 176.33 107.59 174.68 110.25 172.02C112.92 169.36 114.56 165.68 114.56 161.62C114.56 157.55 112.92 153.88 110.25 151.21M91.06 196.85C91.44 196.94 91.67 197.32 91.57 197.7C91.48 198.07 91.1 198.3 90.73 198.21C88.9 197.75 87.13 197.17 85.42 196.46C83.69 195.74 82.02 194.9 80.43 193.94C80.1 193.74 79.99 193.31 80.19 192.98C80.39 192.65 80.82 192.54 81.15 192.74C82.68 193.67 84.29 194.48 85.96 195.17C87.6 195.85 89.31 196.42 91.06 196.85M66.52 176.03C66.67 176.38 66.51 176.79 66.15 176.94C65.8 177.1 65.39 176.93 65.23 176.58C65.05 176.16 64.89 175.77 64.75 175.4C64.59 175.01 64.44 174.61 64.3 174.2C64.17 173.84 64.36 173.44 64.73 173.31C65.09 173.18 65.49 173.37 65.62 173.74C65.75 174.12 65.9 174.51 66.05 174.89C66.21 175.31 66.37 175.68 66.52 176.03M64.84 171.26C64.94 171.63 64.72 172.02 64.35 172.12C63.98 172.22 63.59 172 63.49 171.63C63.36 171.15 63.25 170.71 63.15 170.29C63.05 169.85 62.95 169.4 62.86 168.94L62.84 168.82C62.61 167.66 62.44 166.46 62.32 165.24C62.2 164.03 62.14 162.82 62.14 161.62C62.14 158.77 62.46 155.99 63.06 153.31C63.68 150.56 64.6 147.93 65.78 145.44C65.95 145.1 66.36 144.95 66.71 145.11C67.06 145.27 67.21 145.69 67.05 146.04C65.91 148.44 65.02 150.98 64.43 153.62C63.85 156.19 63.55 158.86 63.55 161.62C63.55 162.81 63.6 163.98 63.71 165.11C63.82 166.27 63.99 167.42 64.21 168.56L64.23 168.67C64.32 169.11 64.41 169.54 64.51 169.98C64.62 170.44 64.73 170.87 64.84 171.26M82.46 129.74C82.13 129.92 81.7 129.8 81.52 129.46C81.33 129.12 81.46 128.69 81.8 128.51C83.96 127.33 86.24 126.35 88.63 125.61C90.96 124.88 93.4 124.38 95.9 124.12C96.29 124.08 96.63 124.36 96.67 124.74C96.71 125.13 96.43 125.47 96.05 125.51C93.64 125.76 91.29 126.25 89.04 126.95C86.74 127.66 84.54 128.6 82.46 129.74M99.85 131.08C101.15 131.08 102.44 131.16 103.72 131.33C105.01 131.49 106.28 131.73 107.52 132.05C107.89 132.15 108.11 132.53 108.02 132.9C107.92 133.28 107.54 133.5 107.17 133.41C105.99 133.1 104.78 132.87 103.55 132.71C102.35 132.56 101.12 132.48 99.85 132.48C95.68 132.48 91.72 133.36 88.14 134.93C84.42 136.57 81.1 138.96 78.39 141.91C78.13 142.2 77.68 142.22 77.4 141.96C77.11 141.69 77.1 141.25 77.36 140.97C80.2 137.87 83.68 135.36 87.58 133.65C91.33 132 95.49 131.08 99.85 131.08M127.77 153.26C127.66 152.89 127.87 152.5 128.24 152.39C128.61 152.28 129 152.49 129.11 152.86C129.53 154.26 129.85 155.71 130.07 157.19C130.28 158.64 130.39 160.12 130.39 161.62C130.39 162.8 130.32 163.97 130.19 165.12C130.05 166.29 129.85 167.44 129.59 168.57C129.58 168.62 129.57 168.66 129.55 168.7C129.54 168.74 129.54 168.78 129.53 168.82C129.33 169.63 129.1 170.44 128.84 171.23C128.58 172.02 128.28 172.81 127.95 173.58C127.8 173.93 127.39 174.1 127.04 173.95C126.68 173.8 126.52 173.39 126.67 173.03C126.97 172.31 127.26 171.56 127.51 170.8C127.76 170.05 127.98 169.28 128.17 168.49C128.18 168.45 128.19 168.41 128.21 168.38C128.21 168.33 128.22 168.29 128.23 168.25C128.48 167.18 128.67 166.08 128.8 164.96C128.92 163.87 128.99 162.75 128.99 161.62C128.99 160.17 128.88 158.76 128.68 157.39C128.48 155.98 128.17 154.6 127.77 153.26M125.28 175.85C125.47 175.51 125.9 175.39 126.23 175.58C126.57 175.77 126.69 176.19 126.5 176.53C126.09 177.27 125.63 178.01 125.13 178.74C124.64 179.46 124.13 180.16 123.58 180.83C123.34 181.13 122.9 181.17 122.6 180.93C122.3 180.69 122.26 180.25 122.5 179.95C123.03 179.3 123.52 178.63 123.98 177.95C124.43 177.29 124.87 176.58 125.28 175.85M114.72 186.68C115.05 186.48 115.48 186.59 115.67 186.93C115.87 187.26 115.76 187.69 115.43 187.88C114.76 188.28 114.08 188.65 113.37 189C112.67 189.35 111.96 189.67 111.23 189.96C110.87 190.1 110.46 189.93 110.32 189.57C110.17 189.21 110.35 188.81 110.71 188.66C111.4 188.39 112.08 188.08 112.75 187.75C113.41 187.42 114.07 187.06 114.72 186.68M91.29 189.48C91.66 189.59 91.86 189.98 91.75 190.35C91.64 190.72 91.25 190.92 90.88 190.81C84.56 188.87 79.11 184.94 75.27 179.74C71.53 174.67 69.31 168.4 69.31 161.62C69.31 158.26 69.86 155.01 70.87 151.98C71.91 148.83 73.46 145.92 75.4 143.33C75.63 143.02 76.07 142.95 76.38 143.19C76.69 143.42 76.75 143.85 76.52 144.16C74.66 146.64 73.19 149.42 72.19 152.41C71.23 155.3 70.71 158.4 70.71 161.62C70.71 168.09 72.83 174.07 76.4 178.91C80.06 183.87 85.26 187.62 91.29 189.48M99.85 134.68C101.96 134.68 104.01 134.93 105.98 135.39C108 135.86 109.94 136.56 111.77 137.46C112.12 137.63 112.26 138.05 112.09 138.4C111.92 138.75 111.5 138.89 111.15 138.72C109.43 137.86 107.59 137.2 105.66 136.75C103.8 136.32 101.85 136.09 99.85 136.09C92.8 136.09 86.42 138.94 81.8 143.56C77.18 148.18 74.32 154.57 74.32 161.62C74.32 168.11 76.74 174.04 80.74 178.54C84.77 183.1 90.42 186.2 96.78 186.96C97.17 187.01 97.44 187.36 97.4 187.74C97.35 188.13 97 188.4 96.62 188.36C89.91 187.55 83.95 184.28 79.69 179.47C75.48 174.72 72.92 168.46 72.92 161.62C72.92 154.18 75.93 147.45 80.81 142.57C85.68 137.7 92.41 134.68 99.85 134.68M117.4 143.07C117.12 142.81 117.11 142.36 117.37 142.08C117.64 141.8 118.08 141.79 118.36 142.06C118.73 142.41 119.09 142.77 119.44 143.14C119.78 143.5 120.12 143.88 120.46 144.29C120.71 144.59 120.67 145.03 120.38 145.27C120.08 145.52 119.64 145.48 119.4 145.19C119.1 144.83 118.77 144.47 118.42 144.1C118.09 143.75 117.75 143.4 117.4 143.07M122.88 150.57C122.71 150.23 122.86 149.81 123.21 149.64C123.56 149.48 123.97 149.63 124.14 149.97C125 151.76 125.67 153.66 126.11 155.64C126.55 157.57 126.78 159.57 126.78 161.62C126.78 165.28 126.05 168.78 124.72 171.97C123.34 175.28 121.32 178.26 118.81 180.74C118.53 181.02 118.09 181.01 117.82 180.74C117.55 180.47 117.55 180.02 117.82 179.75C120.2 177.4 122.12 174.57 123.43 171.43C124.68 168.41 125.38 165.1 125.38 161.62C125.38 159.66 125.16 157.76 124.75 155.94C124.32 154.07 123.69 152.27 122.88 150.57M115.59 181.72C115.89 181.49 116.33 181.54 116.57 181.85C116.8 182.15 116.75 182.59 116.45 182.83C115.11 183.88 113.67 184.8 112.15 185.58C110.64 186.35 109.06 186.99 107.4 187.47C107.03 187.58 106.65 187.36 106.54 186.99C106.43 186.62 106.65 186.24 107.02 186.13C108.58 185.67 110.08 185.07 111.5 184.34C112.95 183.59 114.32 182.72 115.59 181.72M99.85 138.28C103.89 138.28 107.69 139.31 111.01 141.12C114.45 142.99 117.37 145.71 119.48 148.99C119.51 149.03 119.53 149.07 119.54 149.11C119.57 149.14 119.6 149.17 119.62 149.21C120.77 151.04 121.68 153.04 122.28 155.16C122.88 157.21 123.19 159.38 123.19 161.62C123.19 166.98 121.38 171.92 118.34 175.86C115.24 179.89 110.84 182.87 105.77 184.2C105.4 184.29 105.02 184.07 104.92 183.7C104.83 183.32 105.05 182.94 105.42 182.84C110.18 181.6 114.31 178.79 117.24 175C120.09 171.3 121.79 166.66 121.79 161.62C121.79 159.51 121.49 157.47 120.94 155.54C120.36 153.55 119.52 151.67 118.44 149.96C118.41 149.92 118.4 149.88 118.38 149.84C118.35 149.81 118.33 149.78 118.3 149.74C116.31 146.66 113.57 144.11 110.34 142.34C107.23 140.64 103.65 139.68 99.85 139.68C93.79 139.68 88.31 142.13 84.34 146.1C80.37 150.07 77.91 155.56 77.91 161.62C77.91 167.68 80.37 173.16 84.34 177.13C88.31 181.1 93.79 183.56 99.85 183.56C100.18 183.56 100.46 183.55 100.69 183.54C100.94 183.53 101.22 183.52 101.53 183.49C101.91 183.47 102.25 183.75 102.28 184.14C102.31 184.53 102.02 184.86 101.63 184.89C101.36 184.91 101.07 184.93 100.74 184.94C100.4 184.95 100.1 184.96 99.85 184.96C93.41 184.96 87.57 182.35 83.35 178.12C79.12 173.9 76.51 168.06 76.51 161.62C76.51 155.17 79.12 149.34 83.35 145.11C87.57 140.89 93.41 138.28 99.85 138.28M83.33 201.89C83.69 202.03 83.86 202.44 83.71 202.8C83.56 203.16 83.15 203.33 82.8 203.18C82.37 203 81.98 202.84 81.63 202.68C81.28 202.53 80.9 202.35 80.48 202.15C80.13 201.98 79.98 201.57 80.15 201.22C80.31 200.87 80.73 200.72 81.08 200.89C81.41 201.05 81.78 201.22 82.19 201.4C82.61 201.58 82.99 201.75 83.33 201.89M56.72 155.81C56.67 156.19 56.32 156.46 55.94 156.41C55.55 156.36 55.28 156.01 55.33 155.63C55.52 154.2 55.78 152.8 56.1 151.43C56.42 150.04 56.81 148.67 57.26 147.33C57.38 146.96 57.78 146.76 58.14 146.89C58.51 147.01 58.7 147.41 58.58 147.77C58.15 149.06 57.77 150.39 57.46 151.74C57.15 153.08 56.9 154.44 56.72 155.81M80.21 135.42C79.9 135.65 79.46 135.59 79.23 135.28C79 134.97 79.06 134.53 79.37 134.3C79.62 134.11 79.86 133.94 80.08 133.78C80.39 133.56 80.83 133.63 81.05 133.94C81.28 134.26 81.2 134.7 80.89 134.92C80.64 135.09 80.41 135.26 80.21 135.42M76.25 138.91C75.99 139.18 75.54 139.19 75.27 138.93C74.99 138.66 74.98 138.21 75.25 137.94C75.52 137.65 75.8 137.37 76.09 137.09C76.39 136.8 76.68 136.53 76.97 136.27C77.26 136.01 77.7 136.04 77.96 136.32C78.21 136.61 78.19 137.05 77.9 137.31C77.6 137.58 77.32 137.85 77.06 138.1C76.79 138.36 76.52 138.63 76.25 138.91M100.96 128.89C100.57 128.88 100.27 128.55 100.28 128.17C100.3 127.78 100.62 127.48 101 127.49C101.32 127.51 101.64 127.53 101.96 127.54C102.39 127.56 102.83 127.6 103.27 127.64C103.72 127.69 104.15 127.74 104.58 127.8C104.96 127.85 105.23 128.2 105.17 128.59C105.12 128.97 104.77 129.24 104.39 129.18C103.96 129.12 103.54 129.07 103.13 129.03C102.72 128.99 102.31 128.96 101.88 128.93C101.58 128.91 101.26 128.9 100.96 128.89M131.32 152.52C131.21 152.15 131.43 151.76 131.8 151.66C132.17 151.55 132.56 151.77 132.66 152.14C133.1 153.66 133.44 155.23 133.66 156.82C133.88 158.4 134 160 134 161.62L133.99 161.92C133.99 162.3 133.67 162.61 133.29 162.61C132.9 162.6 132.59 162.29 132.6 161.9C132.6 161.81 132.6 161.71 132.6 161.62C132.6 160.05 132.49 158.51 132.28 157.01C132.06 155.47 131.74 153.97 131.32 152.52M127.96 178.42C128.16 178.09 128.59 177.98 128.92 178.18C129.25 178.38 129.36 178.8 129.16 179.14C128.88 179.61 128.58 180.08 128.27 180.55C127.96 181.01 127.64 181.47 127.31 181.92C127.08 182.23 126.64 182.29 126.33 182.06C126.02 181.83 125.96 181.39 126.19 181.08C126.5 180.65 126.81 180.21 127.11 179.77C127.4 179.33 127.69 178.88 127.96 178.42M90.45 192.99C90.82 193.1 91.03 193.49 90.92 193.86C90.81 194.24 90.42 194.45 90.05 194.34C87.82 193.67 85.68 192.78 83.67 191.69C81.62 190.59 79.7 189.28 77.93 187.8C77.64 187.55 77.6 187.11 77.85 186.82C78.09 186.52 78.53 186.48 78.83 186.73C80.53 188.15 82.37 189.4 84.33 190.46C86.26 191.5 88.31 192.35 90.45 192.99M70.41 175.98C70.58 176.32 70.44 176.74 70.09 176.91C69.74 177.08 69.32 176.94 69.15 176.59C68.03 174.3 67.16 171.86 66.57 169.31C66 166.83 65.7 164.26 65.7 161.62C65.7 158.44 66.14 155.37 66.95 152.44C67.79 149.43 69.03 146.58 70.62 143.96C70.82 143.63 71.25 143.52 71.58 143.72C71.91 143.92 72.01 144.35 71.81 144.68C70.3 147.19 69.1 149.92 68.3 152.82C67.52 155.61 67.1 158.56 67.1 161.62C67.1 164.16 67.39 166.63 67.94 169C68.5 171.44 69.34 173.77 70.41 175.98M83.48 133.25C83.15 133.44 82.72 133.33 82.53 132.99C82.33 132.66 82.45 132.23 82.78 132.04C85.06 130.72 87.5 129.66 90.07 128.89C92.57 128.15 95.19 127.68 97.9 127.53C98.28 127.51 98.61 127.8 98.64 128.19C98.66 128.57 98.36 128.9 97.98 128.92C95.39 129.07 92.87 129.52 90.47 130.23C88 130.97 85.66 131.99 83.48 133.25M93.55 120.78C93.93 120.72 94.29 120.98 94.34 121.36C94.4 121.75 94.14 122.1 93.76 122.16C91.29 122.54 89.01 123.11 86.75 123.91L86.75 123.91L86.64 123.95C85.81 124.19 85.37 122.98 86.18 122.63C88.58 121.77 91.03 121.16 93.55 120.78M59.99 163.85C60.02 164.24 59.72 164.57 59.34 164.59C58.95 164.61 58.62 164.31 58.6 163.93C58.58 163.57 58.56 163.18 58.55 162.78C58.54 162.33 58.53 161.94 58.53 161.62C58.53 159.27 58.73 156.95 59.11 154.7C59.5 152.4 60.08 150.15 60.84 147.99C60.96 147.63 61.36 147.44 61.73 147.56C62.09 147.69 62.28 148.09 62.16 148.45C61.43 150.54 60.87 152.7 60.49 154.93C60.12 157.1 59.93 159.33 59.93 161.62C59.93 162.05 59.94 162.43 59.95 162.74C59.96 163.09 59.97 163.46 59.99 163.85"/></symbol><symbol id="kans-logo" viewBox="52.2 120.6 154.8 82.8"><path d="M151.66 180.25L153.25 178.29L152.32 178.29L150.78 180.23L150.78 178.29L150.04 178.29L150.04 182.94L150.78 182.94L150.78 181.34L151.19 180.83L152.57 182.94L153.46 182.94L151.66 180.25M153.65 181.48C153.65 182.63 154.57 183.01 155.31 183.01C156.06 183.01 156.96 182.62 156.96 181.48L156.96 179.81C156.96 178.85 156.37 178.19 155.32 178.19C154.34 178.19 153.65 178.74 153.65 179.8L153.65 181.48M156.22 181.48C156.22 182.14 155.79 182.36 155.31 182.36C154.84 182.36 154.39 182.14 154.39 181.48L154.39 179.8C154.39 179.13 154.73 178.85 155.32 178.85C155.92 178.85 156.22 179.19 156.22 179.81L156.22 181.48M157.6 181.61C157.61 182.43 158.24 183.02 159.3 183.02C160.47 183.02 160.92 182.36 160.92 181.64C160.92 180.87 160.44 180.46 159.42 180.2C158.7 180 158.4 179.84 158.4 179.48C158.4 179.11 158.73 178.86 159.23 178.86C159.72 178.86 160.09 179.07 160.1 179.56L160.8 179.56C160.8 178.69 160.17 178.21 159.23 178.21C158.28 178.21 157.68 178.7 157.68 179.54C157.68 180.36 158.31 180.64 159.17 180.9C159.76 181.08 160.2 181.19 160.2 181.64C160.2 182.07 159.91 182.34 159.27 182.34C158.58 182.34 158.31 182.01 158.3 181.61L157.6 181.61M161.56 181.48C161.56 182.63 162.48 183.01 163.22 183.01C163.98 183.01 164.87 182.62 164.87 181.48L164.87 179.81C164.87 178.85 164.28 178.19 163.23 178.19C162.25 178.19 161.56 178.74 161.56 179.8L161.56 181.48M164.13 181.48C164.13 182.14 163.7 182.36 163.22 182.36C162.75 182.36 162.3 182.14 162.3 181.48L162.3 179.8C162.3 179.13 162.64 178.85 163.23 178.85C163.83 178.85 164.13 179.19 164.13 179.81L164.13 181.48M167.71 182.94L169.05 178.29L168.28 178.29L167.17 182.16L166.05 178.29L165.29 178.29L166.64 182.94L167.71 182.94M169.59 181.48C169.59 182.63 170.5 183.01 171.25 183.01C172 183.01 172.9 182.62 172.9 181.48L172.9 179.81C172.9 178.85 172.31 178.19 171.25 178.19C170.27 178.19 169.59 178.74 169.59 179.8L169.59 181.48M172.16 181.48C172.16 182.14 171.72 182.36 171.25 182.36C170.77 182.36 170.32 182.14 170.32 181.48L170.32 179.8C170.32 179.13 170.66 178.85 171.25 178.85C171.85 178.85 172.16 179.19 172.16 179.81L172.16 181.48M201.19 182.94L199.63 178.29L198.91 178.29L197.36 182.94L198.12 182.94L198.54 181.61L200 181.61L200.41 182.94L201.19 182.94M198.72 180.95L199.27 179.18L199.82 180.95L198.72 180.95M202.56 182.94L202.56 178.29L201.83 178.29L201.83 182.94L202.56 182.94M203.55 178.29L203.55 182.94L204.28 182.94L204.28 181.09L204.89 181.09L205.99 182.94L206.84 182.94L205.63 180.98L205.78 180.97C206.38 180.83 206.72 180.37 206.72 179.66C206.72 178.94 206.21 178.29 205.27 178.29L203.55 178.29M204.28 178.94L205.26 178.94C205.75 178.94 206.01 179.27 206.01 179.66C206.01 180.17 205.74 180.43 205.25 180.43L204.28 180.43L204.28 178.94M153.33 191.38L153.33 186.73L152.59 186.73L152.59 189.97L150.74 186.73L150.01 186.73L150.01 191.38L150.74 191.38L150.74 188.21L152.56 191.38L153.33 191.38M157.77 191.38L156.22 186.73L155.49 186.73L153.94 191.38L154.71 191.38L155.12 190.05L156.58 190.05L157 191.38L157.77 191.38M155.3 189.39L155.85 187.63L156.41 189.39L155.3 189.39M159.87 191.38L161.21 186.73L160.45 186.73L159.33 190.6L158.22 186.73L157.45 186.73L158.8 191.38L159.87 191.38M162.62 191.38L162.62 186.73L161.88 186.73L161.88 191.38L162.62 191.38M163.51 189.91C163.51 191 164.32 191.45 165.07 191.45C165.52 191.45 165.98 191.3 166.23 190.93L166.25 191.38L166.8 191.38L166.8 188.82L165.29 188.82L165.29 189.44L166.06 189.44L166.06 189.91C166.06 190.58 165.65 190.79 165.17 190.79C164.7 190.79 164.25 190.58 164.25 189.91L164.25 188.24C164.25 187.56 164.59 187.29 165.19 187.29C165.63 187.29 165.88 187.44 166.06 187.76L166.64 187.5C166.42 186.97 165.93 186.63 165.18 186.63C164.19 186.63 163.51 187.18 163.51 188.24L163.51 189.91M171.24 191.38L169.69 186.73L168.96 186.73L167.41 191.38L168.18 191.38L168.6 190.05L170.05 190.05L170.47 191.38L171.24 191.38M168.77 189.39L169.32 187.63L169.88 189.39L168.77 189.39M174.22 187.39L174.22 186.73L171.13 186.73L171.13 187.39L172.28 187.39L172.28 191.38L173.02 191.38L173.02 187.39L174.22 187.39M175.68 191.38L175.68 186.73L174.94 186.73L174.94 191.38L175.68 191.38M176.57 189.92C176.57 191.07 177.48 191.45 178.23 191.45C178.98 191.45 179.88 191.07 179.88 189.92L179.88 188.25C179.88 187.29 179.29 186.64 178.23 186.64C177.25 186.64 176.57 187.18 176.57 188.25L176.57 189.92M179.14 189.92C179.14 190.59 178.7 190.8 178.23 190.8C177.76 190.8 177.31 190.59 177.31 189.92L177.31 188.25C177.31 187.58 177.65 187.29 178.23 187.29C178.83 187.29 179.14 187.63 179.14 188.25L179.14 189.92M184.05 191.38L184.05 186.73L183.32 186.73L183.32 189.97L181.47 186.73L180.73 186.73L180.73 191.38L181.47 191.38L181.47 188.21L183.28 191.38L184.05 191.38M178.78 198.5C178.78 199.32 179.42 199.9 180.48 199.9C181.65 199.9 182.09 199.25 182.09 198.52C182.09 197.76 181.61 197.34 180.59 197.08C179.88 196.89 179.58 196.72 179.58 196.36C179.58 195.99 179.91 195.75 180.41 195.75C180.9 195.75 181.27 195.95 181.27 196.44L181.98 196.44C181.97 195.58 181.35 195.1 180.41 195.1C179.46 195.1 178.86 195.59 178.86 196.42C178.86 197.24 179.49 197.52 180.34 197.78C180.94 197.97 181.38 198.08 181.38 198.53C181.38 198.95 181.08 199.23 180.45 199.23C179.75 199.23 179.49 198.9 179.48 198.5L178.78 198.5M185.79 195.83L185.79 195.17L182.83 195.17L182.83 199.82L185.82 199.82L185.82 199.16L183.57 199.16L183.57 197.83L185.62 197.83L185.62 197.17L183.57 197.17L183.57 195.83L185.79 195.83M186.57 195.17L186.57 199.82L187.3 199.82L187.3 197.97L187.91 197.97L189.01 199.82L189.87 199.82L188.65 197.87L188.8 197.86C189.41 197.71 189.74 197.25 189.74 196.54C189.74 195.82 189.23 195.17 188.29 195.17L186.57 195.17M187.3 195.83L188.28 195.83C188.77 195.83 189.03 196.15 189.03 196.55C189.03 197.05 188.76 197.32 188.27 197.32L187.3 197.32L187.3 195.83M192.57 199.82L193.91 195.17L193.15 195.17L192.03 199.04L190.92 195.17L190.15 195.17L191.5 199.82L192.57 199.82M195.32 199.82L195.32 195.17L194.58 195.17L194.58 199.82L195.32 199.82M196.21 198.28C196.21 199.35 196.91 199.89 197.86 199.89C198.59 199.89 199.09 199.55 199.3 199.02L198.76 198.77C198.61 199.07 198.3 199.24 197.92 199.24C197.37 199.24 196.95 198.92 196.95 198.28L196.95 196.68C196.95 196.04 197.37 195.73 197.92 195.73C198.3 195.73 198.61 195.89 198.76 196.2L199.3 195.95C199.09 195.41 198.59 195.07 197.86 195.07C196.91 195.07 196.21 195.62 196.21 196.68L196.21 198.28M203 195.83L203 195.17L200.04 195.17L200.04 199.82L203.03 199.82L203.03 199.16L200.78 199.16L200.78 197.83L202.83 197.83L202.83 197.17L200.78 197.17L200.78 195.83L203 195.83M203.53 198.5C203.53 199.32 204.17 199.9 205.23 199.9C206.4 199.9 206.84 199.25 206.84 198.52C206.84 197.76 206.36 197.34 205.34 197.08C204.63 196.89 204.33 196.72 204.33 196.36C204.33 195.99 204.66 195.75 205.16 195.75C205.65 195.75 206.02 195.95 206.02 196.44L206.73 196.44C206.72 195.58 206.1 195.1 205.16 195.1C204.21 195.1 203.61 195.59 203.61 196.42C203.61 197.24 204.24 197.52 205.09 197.78C205.69 197.97 206.13 198.08 206.13 198.53C206.13 198.95 205.83 199.23 205.2 199.23C204.5 199.23 204.24 198.9 204.23 198.5L203.53 198.5M184.59 179.53H186.73V181.67H184.59ZM204.74 187.97H206.88V190.11H204.74ZM150.01 196.42H152.15V198.56H150.01ZM157.97 160.12L163.5 153.11L158.2 153.11L154.57 158.18L154.57 153.11L150.34 153.11L150.34 169.43L154.57 169.43L154.57 164.43L155.35 163.44L158.65 169.43L163.72 169.43L157.97 160.12M178.89 169.43L173.65 153.11L169.42 153.11L164.18 169.43L168.58 169.43L169.42 166.18L173.66 166.18L174.49 169.43L178.89 169.43M170.37 162.48L171.54 157.94L172.71 162.48L170.37 162.48M193.25 169.43L193.25 153.11L189.02 153.11L189.02 161.37L184.39 153.11L180.18 153.11L180.18 169.43L184.41 169.43L184.41 161.58L188.8 169.43L193.25 169.43M194.82 164.4C194.82 167.87 197.36 169.71 201.15 169.71C205.34 169.71 206.87 167.16 206.87 164.73C206.87 162.08 206.04 160.2 201.79 159.25C199.21 158.68 199.11 158.24 199.11 157.53C199.11 157.06 199.44 156.51 200.56 156.51C201.66 156.51 202.25 156.86 202.25 158.09L206.26 158.09C206.26 154.76 204.26 152.83 200.56 152.83C196.84 152.83 195 154.76 195 157.85C195 161.2 197.02 162.31 200.36 163.28C202.1 163.78 202.79 163.81 202.79 164.74C202.79 165.51 202.07 165.9 200.96 165.9C199.18 165.9 198.83 165.45 198.83 164.4L194.82 164.4M88.99 200.04C89.36 200.14 89.58 200.53 89.48 200.9C89.37 201.27 88.99 201.49 88.61 201.39C86.93 200.91 85.29 200.33 83.7 199.66C82.09 198.97 80.53 198.19 79.02 197.31C78.69 197.11 78.58 196.68 78.78 196.35C78.97 196.02 79.4 195.91 79.73 196.1C81.17 196.95 82.68 197.7 84.24 198.37C85.78 199.02 87.36 199.58 88.99 200.04M135.28 153.41C135.19 153.04 135.43 152.66 135.8 152.57C136.18 152.48 136.55 152.72 136.64 153.1C136.82 153.86 136.98 154.64 137.11 155.44C137.24 156.22 137.35 157.01 137.43 157.81C137.47 158.19 137.19 158.54 136.8 158.58C136.42 158.62 136.08 158.34 136.04 157.95C135.96 157.19 135.86 156.42 135.73 155.67C135.6 154.92 135.45 154.16 135.28 153.41M53.71 153.34C53.64 153.72 53.28 153.97 52.9 153.91C52.52 153.84 52.26 153.48 52.33 153.1C52.47 152.3 52.64 151.5 52.82 150.7C53.01 149.89 53.21 149.1 53.43 148.34C53.54 147.96 53.92 147.75 54.3 147.85C54.67 147.96 54.88 148.35 54.78 148.72C54.56 149.49 54.36 150.25 54.18 151.01C54.01 151.77 53.85 152.55 53.71 153.34M97.00 158.77H102.70V164.47H97.00ZM99.85 152.55C102.35 152.55 104.62 153.57 106.26 155.21C107.9 156.85 108.91 159.11 108.91 161.62C108.91 164.12 107.9 166.39 106.26 168.03C104.62 169.67 102.35 170.68 99.85 170.68C97.35 170.68 95.08 169.67 93.44 168.03C91.8 166.39 90.79 164.12 90.79 161.62C90.79 159.11 91.8 156.85 93.44 155.21C95.08 153.57 97.35 152.55 99.85 152.55M105.18 156.29C103.81 154.93 101.93 154.08 99.85 154.08C97.77 154.08 95.89 154.93 94.52 156.29C93.16 157.65 92.32 159.54 92.32 161.62C92.32 163.7 93.16 165.58 94.52 166.94C95.89 168.31 97.77 169.15 99.85 169.15C101.93 169.15 103.81 168.31 105.18 166.94C106.54 165.58 107.38 163.7 107.38 161.62C107.38 159.54 106.54 157.65 105.18 156.29M99.85 145.37C104.34 145.37 108.4 147.19 111.34 150.13C114.27 153.07 116.09 157.13 116.09 161.62C116.09 166.1 114.27 170.16 111.34 173.1C108.4 176.04 104.34 177.86 99.85 177.86C95.37 177.86 91.3 176.04 88.37 173.1C85.43 170.16 83.61 166.1 83.61 161.62C83.61 157.13 85.43 153.07 88.37 150.13C91.3 147.19 95.37 145.37 99.85 145.37M110.25 151.21C107.59 148.55 103.91 146.9 99.85 146.9C95.79 146.9 92.11 148.55 89.45 151.21C86.78 153.88 85.14 157.55 85.14 161.62C85.14 165.68 86.78 169.36 89.45 172.02C92.11 174.68 95.79 176.33 99.85 176.33C103.91 176.33 107.59 174.68 110.25 172.02C112.92 169.36 114.56 165.68 114.56 161.62C114.56 157.55 112.92 153.88 110.25 151.21M91.06 196.85C91.44 196.94 91.67 197.32 91.57 197.7C91.48 198.07 91.1 198.3 90.73 198.21C88.9 197.75 87.13 197.17 85.42 196.46C83.69 195.74 82.02 194.9 80.43 193.94C80.1 193.74 79.99 193.31 80.19 192.98C80.39 192.65 80.82 192.54 81.15 192.74C82.68 193.67 84.29 194.48 85.96 195.17C87.6 195.85 89.31 196.42 91.06 196.85M66.52 176.03C66.67 176.38 66.51 176.79 66.15 176.94C65.8 177.1 65.39 176.93 65.23 176.58C65.05 176.16 64.89 175.77 64.75 175.4C64.59 175.01 64.44 174.61 64.3 174.2C64.17 173.84 64.36 173.44 64.73 173.31C65.09 173.18 65.49 173.37 65.62 173.74C65.75 174.12 65.9 174.51 66.05 174.89C66.21 175.31 66.37 175.68 66.52 176.03M64.84 171.26C64.94 171.63 64.72 172.02 64.35 172.12C63.98 172.22 63.59 172 63.49 171.63C63.36 171.15 63.25 170.71 63.15 170.29C63.05 169.85 62.95 169.4 62.86 168.94L62.84 168.82C62.61 167.66 62.44 166.46 62.32 165.24C62.2 164.03 62.14 162.82 62.14 161.62C62.14 158.77 62.46 155.99 63.06 153.31C63.68 150.56 64.6 147.93 65.78 145.44C65.95 145.1 66.36 144.95 66.71 145.11C67.06 145.27 67.21 145.69 67.05 146.04C65.91 148.44 65.02 150.98 64.43 153.62C63.85 156.19 63.55 158.86 63.55 161.62C63.55 162.81 63.6 163.98 63.71 165.11C63.82 166.27 63.99 167.42 64.21 168.56L64.23 168.67C64.32 169.11 64.41 169.54 64.51 169.98C64.62 170.44 64.73 170.87 64.84 171.26M82.46 129.74C82.13 129.92 81.7 129.8 81.52 129.46C81.33 129.12 81.46 128.69 81.8 128.51C83.96 127.33 86.24 126.35 88.63 125.61C90.96 124.88 93.4 124.38 95.9 124.12C96.29 124.08 96.63 124.36 96.67 124.74C96.71 125.13 96.43 125.47 96.05 125.51C93.64 125.76 91.29 126.25 89.04 126.95C86.74 127.66 84.54 128.6 82.46 129.74M99.85 131.08C101.15 131.08 102.44 131.16 103.72 131.33C105.01 131.49 106.28 131.73 107.52 132.05C107.89 132.15 108.11 132.53 108.02 132.9C107.92 133.28 107.54 133.5 107.17 133.41C105.99 133.1 104.78 132.87 103.55 132.71C102.35 132.56 101.12 132.48 99.85 132.48C95.68 132.48 91.72 133.36 88.14 134.93C84.42 136.57 81.1 138.96 78.39 141.91C78.13 142.2 77.68 142.22 77.4 141.96C77.11 141.69 77.1 141.25 77.36 140.97C80.2 137.87 83.68 135.36 87.58 133.65C91.33 132 95.49 131.08 99.85 131.08M127.77 153.26C127.66 152.89 127.87 152.5 128.24 152.39C128.61 152.28 129 152.49 129.11 152.86C129.53 154.26 129.85 155.71 130.07 157.19C130.28 158.64 130.39 160.12 130.39 161.62C130.39 162.8 130.32 163.97 130.19 165.12C130.05 166.29 129.85 167.44 129.59 168.57C129.58 168.62 129.57 168.66 129.55 168.7C129.54 168.74 129.54 168.78 129.53 168.82C129.33 169.63 129.1 170.44 128.84 171.23C128.58 172.02 128.28 172.81 127.95 173.58C127.8 173.93 127.39 174.1 127.04 173.95C126.68 173.8 126.52 173.39 126.67 173.03C126.97 172.31 127.26 171.56 127.51 170.8C127.76 170.05 127.98 169.28 128.17 168.49C128.18 168.45 128.19 168.41 128.21 168.38C128.21 168.33 128.22 168.29 128.23 168.25C128.48 167.18 128.67 166.08 128.8 164.96C128.92 163.87 128.99 162.75 128.99 161.62C128.99 160.17 128.88 158.76 128.68 157.39C128.48 155.98 128.17 154.6 127.77 153.26M125.28 175.85C125.47 175.51 125.9 175.39 126.23 175.58C126.57 175.77 126.69 176.19 126.5 176.53C126.09 177.27 125.63 178.01 125.13 178.74C124.64 179.46 124.13 180.16 123.58 180.83C123.34 181.13 122.9 181.17 122.6 180.93C122.3 180.69 122.26 180.25 122.5 179.95C123.03 179.3 123.52 178.63 123.98 177.95C124.43 177.29 124.87 176.58 125.28 175.85M114.72 186.68C115.05 186.48 115.48 186.59 115.67 186.93C115.87 187.26 115.76 187.69 115.43 187.88C114.76 188.28 114.08 188.65 113.37 189C112.67 189.35 111.96 189.67 111.23 189.96C110.87 190.1 110.46 189.93 110.32 189.57C110.17 189.21 110.35 188.81 110.71 188.66C111.4 188.39 112.08 188.08 112.75 187.75C113.41 187.42 114.07 187.06 114.72 186.68M91.29 189.48C91.66 189.59 91.86 189.98 91.75 190.35C91.64 190.72 91.25 190.92 90.88 190.81C84.56 188.87 79.11 184.94 75.27 179.74C71.53 174.67 69.31 168.4 69.31 161.62C69.31 158.26 69.86 155.01 70.87 151.98C71.91 148.83 73.46 145.92 75.4 143.33C75.63 143.02 76.07 142.95 76.38 143.19C76.69 143.42 76.75 143.85 76.52 144.16C74.66 146.64 73.19 149.42 72.19 152.41C71.23 155.3 70.71 158.4 70.71 161.62C70.71 168.09 72.83 174.07 76.4 178.91C80.06 183.87 85.26 187.62 91.29 189.48M99.85 134.68C101.96 134.68 104.01 134.93 105.98 135.39C108 135.86 109.94 136.56 111.77 137.46C112.12 137.63 112.26 138.05 112.09 138.4C111.92 138.75 111.5 138.89 111.15 138.72C109.43 137.86 107.59 137.2 105.66 136.75C103.8 136.32 101.85 136.09 99.85 136.09C92.8 136.09 86.42 138.94 81.8 143.56C77.18 148.18 74.32 154.57 74.32 161.62C74.32 168.11 76.74 174.04 80.74 178.54C84.77 183.1 90.42 186.2 96.78 186.96C97.17 187.01 97.44 187.36 97.4 187.74C97.35 188.13 97 188.4 96.62 188.36C89.91 187.55 83.95 184.28 79.69 179.47C75.48 174.72 72.92 168.46 72.92 161.62C72.92 154.18 75.93 147.45 80.81 142.57C85.68 137.7 92.41 134.68 99.85 134.68M117.4 143.07C117.12 142.81 117.11 142.36 117.37 142.08C117.64 141.8 118.08 141.79 118.36 142.06C118.73 142.41 119.09 142.77 119.44 143.14C119.78 143.5 120.12 143.88 120.46 144.29C120.71 144.59 120.67 145.03 120.38 145.27C120.08 145.52 119.64 145.48 119.4 145.19C119.1 144.83 118.77 144.47 118.42 144.1C118.09 143.75 117.75 143.4 117.4 143.07M122.88 150.57C122.71 150.23 122.86 149.81 123.21 149.64C123.56 149.48 123.97 149.63 124.14 149.97C125 151.76 125.67 153.66 126.11 155.64C126.55 157.57 126.78 159.57 126.78 161.62C126.78 165.28 126.05 168.78 124.72 171.97C123.34 175.28 121.32 178.26 118.81 180.74C118.53 181.02 118.09 181.01 117.82 180.74C117.55 180.47 117.55 180.02 117.82 179.75C120.2 177.4 122.12 174.57 123.43 171.43C124.68 168.41 125.38 165.1 125.38 161.62C125.38 159.66 125.16 157.76 124.75 155.94C124.32 154.07 123.69 152.27 122.88 150.57M115.59 181.72C115.89 181.49 116.33 181.54 116.57 181.85C116.8 182.15 116.75 182.59 116.45 182.83C115.11 183.88 113.67 184.8 112.15 185.58C110.64 186.35 109.06 186.99 107.4 187.47C107.03 187.58 106.65 187.36 106.54 186.99C106.43 186.62 106.65 186.24 107.02 186.13C108.58 185.67 110.08 185.07 111.5 184.34C112.95 183.59 114.32 182.72 115.59 181.72M99.85 138.28C103.89 138.28 107.69 139.31 111.01 141.12C114.45 142.99 117.37 145.71 119.48 148.99C119.51 149.03 119.53 149.07 119.54 149.11C119.57 149.14 119.6 149.17 119.62 149.21C120.77 151.04 121.68 153.04 122.28 155.16C122.88 157.21 123.19 159.38 123.19 161.62C123.19 166.98 121.38 171.92 118.34 175.86C115.24 179.89 110.84 182.87 105.77 184.2C105.4 184.29 105.02 184.07 104.92 183.7C104.83 183.32 105.05 182.94 105.42 182.84C110.18 181.6 114.31 178.79 117.24 175C120.09 171.3 121.79 166.66 121.79 161.62C121.79 159.51 121.49 157.47 120.94 155.54C120.36 153.55 119.52 151.67 118.44 149.96C118.41 149.92 118.4 149.88 118.38 149.84C118.35 149.81 118.33 149.78 118.3 149.74C116.31 146.66 113.57 144.11 110.34 142.34C107.23 140.64 103.65 139.68 99.85 139.68C93.79 139.68 88.31 142.13 84.34 146.1C80.37 150.07 77.91 155.56 77.91 161.62C77.91 167.68 80.37 173.16 84.34 177.13C88.31 181.1 93.79 183.56 99.85 183.56C100.18 183.56 100.46 183.55 100.69 183.54C100.94 183.53 101.22 183.52 101.53 183.49C101.91 183.47 102.25 183.75 102.28 184.14C102.31 184.53 102.02 184.86 101.63 184.89C101.36 184.91 101.07 184.93 100.74 184.94C100.4 184.95 100.1 184.96 99.85 184.96C93.41 184.96 87.57 182.35 83.35 178.12C79.12 173.9 76.51 168.06 76.51 161.62C76.51 155.17 79.12 149.34 83.35 145.11C87.57 140.89 93.41 138.28 99.85 138.28M83.33 201.89C83.69 202.03 83.86 202.44 83.71 202.8C83.56 203.16 83.15 203.33 82.8 203.18C82.37 203 81.98 202.84 81.63 202.68C81.28 202.53 80.9 202.35 80.48 202.15C80.13 201.98 79.98 201.57 80.15 201.22C80.31 200.87 80.73 200.72 81.08 200.89C81.41 201.05 81.78 201.22 82.19 201.4C82.61 201.58 82.99 201.75 83.33 201.89M56.72 155.81C56.67 156.19 56.32 156.46 55.94 156.41C55.55 156.36 55.28 156.01 55.33 155.63C55.52 154.2 55.78 152.8 56.1 151.43C56.42 150.04 56.81 148.67 57.26 147.33C57.38 146.96 57.78 146.76 58.14 146.89C58.51 147.01 58.7 147.41 58.58 147.77C58.15 149.06 57.77 150.39 57.46 151.74C57.15 153.08 56.9 154.44 56.72 155.81M80.21 135.42C79.9 135.65 79.46 135.59 79.23 135.28C79 134.97 79.06 134.53 79.37 134.3C79.62 134.11 79.86 133.94 80.08 133.78C80.39 133.56 80.83 133.63 81.05 133.94C81.28 134.26 81.2 134.7 80.89 134.92C80.64 135.09 80.41 135.26 80.21 135.42M76.25 138.91C75.99 139.18 75.54 139.19 75.27 138.93C74.99 138.66 74.98 138.21 75.25 137.94C75.52 137.65 75.8 137.37 76.09 137.09C76.39 136.8 76.68 136.53 76.97 136.27C77.26 136.01 77.7 136.04 77.96 136.32C78.21 136.61 78.19 137.05 77.9 137.31C77.6 137.58 77.32 137.85 77.06 138.1C76.79 138.36 76.52 138.63 76.25 138.91M100.96 128.89C100.57 128.88 100.27 128.55 100.28 128.17C100.3 127.78 100.62 127.48 101 127.49C101.32 127.51 101.64 127.53 101.96 127.54C102.39 127.56 102.83 127.6 103.27 127.64C103.72 127.69 104.15 127.74 104.58 127.8C104.96 127.85 105.23 128.2 105.17 128.59C105.12 128.97 104.77 129.24 104.39 129.18C103.96 129.12 103.54 129.07 103.13 129.03C102.72 128.99 102.31 128.96 101.88 128.93C101.58 128.91 101.26 128.9 100.96 128.89M131.32 152.52C131.21 152.15 131.43 151.76 131.8 151.66C132.17 151.55 132.56 151.77 132.66 152.14C133.1 153.66 133.44 155.23 133.66 156.82C133.88 158.4 134 160 134 161.62L133.99 161.92C133.99 162.3 133.67 162.61 133.29 162.61C132.9 162.6 132.59 162.29 132.6 161.9C132.6 161.81 132.6 161.71 132.6 161.62C132.6 160.05 132.49 158.51 132.28 157.01C132.06 155.47 131.74 153.97 131.32 152.52M127.96 178.42C128.16 178.09 128.59 177.98 128.92 178.18C129.25 178.38 129.36 178.8 129.16 179.14C128.88 179.61 128.58 180.08 128.27 180.55C127.96 181.01 127.64 181.47 127.31 181.92C127.08 182.23 126.64 182.29 126.33 182.06C126.02 181.83 125.96 181.39 126.19 181.08C126.5 180.65 126.81 180.21 127.11 179.77C127.4 179.33 127.69 178.88 127.96 178.42M90.45 192.99C90.82 193.1 91.03 193.49 90.92 193.86C90.81 194.24 90.42 194.45 90.05 194.34C87.82 193.67 85.68 192.78 83.67 191.69C81.62 190.59 79.7 189.28 77.93 187.8C77.64 187.55 77.6 187.11 77.85 186.82C78.09 186.52 78.53 186.48 78.83 186.73C80.53 188.15 82.37 189.4 84.33 190.46C86.26 191.5 88.31 192.35 90.45 192.99M70.41 175.98C70.58 176.32 70.44 176.74 70.09 176.91C69.74 177.08 69.32 176.94 69.15 176.59C68.03 174.3 67.16 171.86 66.57 169.31C66 166.83 65.7 164.26 65.7 161.62C65.7 158.44 66.14 155.37 66.95 152.44C67.79 149.43 69.03 146.58 70.62 143.96C70.82 143.63 71.25 143.52 71.58 143.72C71.91 143.92 72.01 144.35 71.81 144.68C70.3 147.19 69.1 149.92 68.3 152.82C67.52 155.61 67.1 158.56 67.1 161.62C67.1 164.16 67.39 166.63 67.94 169C68.5 171.44 69.34 173.77 70.41 175.98M83.48 133.25C83.15 133.44 82.72 133.33 82.53 132.99C82.33 132.66 82.45 132.23 82.78 132.04C85.06 130.72 87.5 129.66 90.07 128.89C92.57 128.15 95.19 127.68 97.9 127.53C98.28 127.51 98.61 127.8 98.64 128.19C98.66 128.57 98.36 128.9 97.98 128.92C95.39 129.07 92.87 129.52 90.47 130.23C88 130.97 85.66 131.99 83.48 133.25M93.55 120.78C93.93 120.72 94.29 120.98 94.34 121.36C94.4 121.75 94.14 122.1 93.76 122.16C91.29 122.54 89.01 123.11 86.75 123.91L86.75 123.91L86.64 123.95C85.81 124.19 85.37 122.98 86.18 122.63C88.58 121.77 91.03 121.16 93.55 120.78M59.99 163.85C60.02 164.24 59.72 164.57 59.34 164.59C58.95 164.61 58.62 164.31 58.6 163.93C58.58 163.57 58.56 163.18 58.55 162.78C58.54 162.33 58.53 161.94 58.53 161.62C58.53 159.27 58.73 156.95 59.11 154.7C59.5 152.4 60.08 150.15 60.84 147.99C60.96 147.63 61.36 147.44 61.73 147.56C62.09 147.69 62.28 148.09 62.16 148.45C61.43 150.54 60.87 152.7 60.49 154.93C60.12 157.1 59.93 159.33 59.93 161.62C59.93 162.05 59.94 162.43 59.95 162.74C59.96 163.09 59.97 163.46 59.99 163.85"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<section class="hero" id="top">
+  <div class="stage">
+    <header class="hdr"><div class="nm nm-c" id="nm-11" style="--a:17.0deg"><div class="nm-veil"></div><div class="nr-card"><div class="nr-scope" style="width:192px;height:192px;left:24px;top:36px"><svg viewBox="-50.6 -50.6 101.2 101.2" aria-hidden="true" style="opacity:0.34"><g fill="none" stroke="#15488f" stroke-width="1.45" stroke-linecap="round"><circle r="8.27"/><circle r="15.43"/><path d="M1.72 22.51A22.57 22.57 0 1 1 5.74 21.83"/><path d="M-3.15 25.96A26.15 26.15 0 1 1 11.57 -23.46M17.97 -18.99A26.15 26.15 0 0 1 20.02 -16.83M23.59 -11.3A26.15 26.15 0 0 1 18.41 18.57M16.11 20.6A26.15 26.15 0 0 1 7.34 25.1"/><path d="M-21.91 -20.12A29.75 29.75 0 0 1 7.46 -28.8M28.5 -8.53A29.75 29.75 0 0 1 27.38 11.64M25.96 14.53A29.75 29.75 0 0 1 23.12 18.71M15.17 25.59A29.75 29.75 0 0 1 11.08 27.61M-8.74 28.43A29.75 29.75 0 0 1 -23.82 -17.82"/><path d="M-20 -26.68A33.34 33.34 0 0 1 -19.31 -27.18M-24.02 -23.13A33.35 33.35 0 0 1 -22.35 -24.75M1.13 -33.33A33.34 33.34 0 0 1 4.62 -33.02M32.04 -9.25A33.35 33.35 0 0 1 33.35 0.28M28.62 17.11A33.35 33.35 0 0 1 26.81 19.82M-9.57 31.94A33.35 33.35 0 0 1 -21.4 25.57M-29.98 14.61A33.35 33.35 0 0 1 -28.55 -17.24M-16.66 -28.89A33.35 33.35 0 0 1 -1.91 -33.29"/><path d="M36 -8.34A36.95 36.95 0 0 1 36.77 -3.73M-8.93 35.8A36.9 36.9 0 0 1 -19 31.63M-33.87 14.64A36.9 36.9 0 0 1 -34.78 12.31M-35.57 9.79A36.9 36.9 0 0 1 -33.33 -15.82M-17.66 -32.4A36.9 36.9 0 0 1 -3.87 -36.7"/><path d="M-11.02 38.97A40.5 40.5 0 0 1 -20.41 34.98M-13.35 -38.23A40.5 40.5 0 0 1 -6.18 -40.02M-40.43 2.26A40.5 40.5 0 0 1 -38.23 -13.35"/><path d="M-16.74 40.79A44.09 44.09 0 0 1 -19.01 39.78M-43.69 -5.88A44.09 44.09 0 0 1 -41.8 -14.02"/><path d="M-46.69 -8.38A47.43 47.43 0 0 1 -45.6 -13.05"/></g></svg><div class="nr-beam"></div><div class="nr-lit"><svg viewBox="-50.6 -50.6 101.2 101.2" aria-hidden="true"><g fill="none" stroke="#15488f" stroke-width="1.45" stroke-linecap="round"><circle r="8.27"/><circle r="15.43"/><path d="M1.72 22.51A22.57 22.57 0 1 1 5.74 21.83"/><path d="M-3.15 25.96A26.15 26.15 0 1 1 11.57 -23.46M17.97 -18.99A26.15 26.15 0 0 1 20.02 -16.83M23.59 -11.3A26.15 26.15 0 0 1 18.41 18.57M16.11 20.6A26.15 26.15 0 0 1 7.34 25.1"/><path d="M-21.91 -20.12A29.75 29.75 0 0 1 7.46 -28.8M28.5 -8.53A29.75 29.75 0 0 1 27.38 11.64M25.96 14.53A29.75 29.75 0 0 1 23.12 18.71M15.17 25.59A29.75 29.75 0 0 1 11.08 27.61M-8.74 28.43A29.75 29.75 0 0 1 -23.82 -17.82"/><path d="M-20 -26.68A33.34 33.34 0 0 1 -19.31 -27.18M-24.02 -23.13A33.35 33.35 0 0 1 -22.35 -24.75M1.13 -33.33A33.34 33.34 0 0 1 4.62 -33.02M32.04 -9.25A33.35 33.35 0 0 1 33.35 0.28M28.62 17.11A33.35 33.35 0 0 1 26.81 19.82M-9.57 31.94A33.35 33.35 0 0 1 -21.4 25.57M-29.98 14.61A33.35 33.35 0 0 1 -28.55 -17.24M-16.66 -28.89A33.35 33.35 0 0 1 -1.91 -33.29"/><path d="M36 -8.34A36.95 36.95 0 0 1 36.77 -3.73M-8.93 35.8A36.9 36.9 0 0 1 -19 31.63M-33.87 14.64A36.9 36.9 0 0 1 -34.78 12.31M-35.57 9.79A36.9 36.9 0 0 1 -33.33 -15.82M-17.66 -32.4A36.9 36.9 0 0 1 -3.87 -36.7"/><path d="M-11.02 38.97A40.5 40.5 0 0 1 -20.41 34.98M-13.35 -38.23A40.5 40.5 0 0 1 -6.18 -40.02M-40.43 2.26A40.5 40.5 0 0 1 -38.23 -13.35"/><path d="M-16.74 40.79A44.09 44.09 0 0 1 -19.01 39.78M-43.69 -5.88A44.09 44.09 0 0 1 -41.8 -14.02"/><path d="M-46.69 -8.38A47.43 47.43 0 0 1 -45.6 -13.05"/></g></svg></div><svg viewBox="-50.6 -50.6 101.2 101.2" aria-hidden="true"><g fill="none" stroke="#15488f"><circle r="50.34" stroke-width="0.79" stroke-opacity=".8"/><path d="M0 -50.6V-5M0 5V50.6M-50.6 0H-5M5 0H50.6" stroke-width="0.53" stroke-opacity=".25"/></g><rect x="-2.84" y="-2.84" width="5.68" height="5.68" fill="#15488f"/></svg></div><div class="nr-row on" data-n="0" data-a="17.0" style="top:14px;--d:0.35s"><i class="ln" style="left:159px;width:65px"></i><a href="#top"><span class="hd">Training</span><b>Successful candidates in the FEAST test</b></a><i class="nr-spot" style="left:146px;top:33px"><svg viewBox="-24 -24 48 48" fill="none" stroke="currentColor" aria-hidden="true"><circle r="15" fill="var(--bg-c)" stroke="none" opacity=".7"/><circle class="nr-ping" r="11" stroke-width="1.5"/><circle class="nr-lock" r="11" stroke-width="1.5"/><path d="M4.6 0C4.6 .5 3.9 .7 3 .7H1.2L-1.3 4.4H-2.4L-1.1 .7H-3L-4 2H-4.8L-4.2 0L-4.8 -2H-4L-3 -.7H-1.1L-2.4 -4.4H-1.3L1.2 -.7H3C3.9 -.7 4.6 -.5 4.6 0Z" transform="rotate(-30) scale(1.7)" fill="currentColor" stroke="none"/></svg></i></div><div class="nr-row" data-n="1" data-a="73.9" style="top:80px;--d:0.55s"><i class="ln" style="left:199px;width:25px"></i><a href="#top"><span class="hd">Recruitment</span><b>Winning candidate for Manager of DATS</b></a><i class="nr-spot" style="left:186px;top:33px"><svg viewBox="-24 -24 48 48" fill="none" stroke="currentColor" aria-hidden="true"><circle r="15" fill="var(--bg-c)" stroke="none" opacity=".7"/><circle class="nr-ping" r="11" stroke-width="1.5"/><circle class="nr-lock" r="11" stroke-width="1.5"/><path d="M4.6 0C4.6 .5 3.9 .7 3 .7H1.2L-1.3 4.4H-2.4L-1.1 .7H-3L-4 2H-4.8L-4.2 0L-4.8 -2H-4L-3 -.7H-1.1L-2.4 -4.4H-1.3L1.2 -.7H3C3.9 -.7 4.6 -.5 4.6 0Z" transform="rotate(8) scale(1.7)" fill="currentColor" stroke="none"/></svg></i></div><div class="nr-row" data-n="2" data-a="144.1" style="top:146px;--d:0.75s"><i class="ln" style="left:167px;width:57px"></i><a href="#top"><span class="hd">Recruitment</span><b>Winning candidate for Manager of DTEK</b></a><i class="nr-spot" style="left:154px;top:33px"><svg viewBox="-24 -24 48 48" fill="none" stroke="currentColor" aria-hidden="true"><circle r="15" fill="var(--bg-c)" stroke="none" opacity=".7"/><circle class="nr-ping" r="11" stroke-width="1.5"/><circle class="nr-lock" r="11" stroke-width="1.5"/><path d="M4.6 0C4.6 .5 3.9 .7 3 .7H1.2L-1.3 4.4H-2.4L-1.1 .7H-3L-4 2H-4.8L-4.2 0L-4.8 -2H-4L-3 -.7H-1.1L-2.4 -4.4H-1.3L1.2 -.7H3C3.9 -.7 4.6 -.5 4.6 0Z" transform="rotate(36) scale(1.7)" fill="currentColor" stroke="none"/></svg></i></div><a class="nm-all" href="#top">All news <svg class="go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></a></div></div>
+      <div class="mm" id="mm"><div class="mm-veil"></div><nav class="mm-card" aria-label="Menu"><a class="mm-l" href="#top">About</a><a class="mm-l" href="#top">Services</a><a class="mm-l" href="#top">Pilots</a><a class="mm-l" href="#top">Drones</a><button class="mm-l mm-news" type="button" aria-expanded="false" aria-controls="mm-n">News<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5l3 3 3-3"></path></svg></button><div class="mm-n" id="mm-n"><div class="mm-in" style="--a:32.3deg"><div class="nr-scope" style="width:200px;height:200px;left:-100px;top:14px"><svg viewBox="-50.6 -50.6 101.2 101.2" aria-hidden="true" style="opacity:0.34"><g fill="none" stroke="#15488f" stroke-width="1.45" stroke-linecap="round"><circle r="8.27"/><circle r="15.43"/><path d="M1.72 22.51A22.57 22.57 0 1 1 5.74 21.83"/><path d="M-3.15 25.96A26.15 26.15 0 1 1 11.57 -23.46M17.97 -18.99A26.15 26.15 0 0 1 20.02 -16.83M23.59 -11.3A26.15 26.15 0 0 1 18.41 18.57M16.11 20.6A26.15 26.15 0 0 1 7.34 25.1"/><path d="M-21.91 -20.12A29.75 29.75 0 0 1 7.46 -28.8M28.5 -8.53A29.75 29.75 0 0 1 27.38 11.64M25.96 14.53A29.75 29.75 0 0 1 23.12 18.71M15.17 25.59A29.75 29.75 0 0 1 11.08 27.61M-8.74 28.43A29.75 29.75 0 0 1 -23.82 -17.82"/><path d="M-20 -26.68A33.34 33.34 0 0 1 -19.31 -27.18M-24.02 -23.13A33.35 33.35 0 0 1 -22.35 -24.75M1.13 -33.33A33.34 33.34 0 0 1 4.62 -33.02M32.04 -9.25A33.35 33.35 0 0 1 33.35 0.28M28.62 17.11A33.35 33.35 0 0 1 26.81 19.82M-9.57 31.94A33.35 33.35 0 0 1 -21.4 25.57M-29.98 14.61A33.35 33.35 0 0 1 -28.55 -17.24M-16.66 -28.89A33.35 33.35 0 0 1 -1.91 -33.29"/><path d="M36 -8.34A36.95 36.95 0 0 1 36.77 -3.73M-8.93 35.8A36.9 36.9 0 0 1 -19 31.63M-33.87 14.64A36.9 36.9 0 0 1 -34.78 12.31M-35.57 9.79A36.9 36.9 0 0 1 -33.33 -15.82M-17.66 -32.4A36.9 36.9 0 0 1 -3.87 -36.7"/><path d="M-11.02 38.97A40.5 40.5 0 0 1 -20.41 34.98M-13.35 -38.23A40.5 40.5 0 0 1 -6.18 -40.02M-40.43 2.26A40.5 40.5 0 0 1 -38.23 -13.35"/><path d="M-16.74 40.79A44.09 44.09 0 0 1 -19.01 39.78M-43.69 -5.88A44.09 44.09 0 0 1 -41.8 -14.02"/><path d="M-46.69 -8.38A47.43 47.43 0 0 1 -45.6 -13.05"/></g></svg><div class="nr-beam"></div><div class="nr-lit"><svg viewBox="-50.6 -50.6 101.2 101.2" aria-hidden="true"><g fill="none" stroke="#15488f" stroke-width="1.45" stroke-linecap="round"><circle r="8.27"/><circle r="15.43"/><path d="M1.72 22.51A22.57 22.57 0 1 1 5.74 21.83"/><path d="M-3.15 25.96A26.15 26.15 0 1 1 11.57 -23.46M17.97 -18.99A26.15 26.15 0 0 1 20.02 -16.83M23.59 -11.3A26.15 26.15 0 0 1 18.41 18.57M16.11 20.6A26.15 26.15 0 0 1 7.34 25.1"/><path d="M-21.91 -20.12A29.75 29.75 0 0 1 7.46 -28.8M28.5 -8.53A29.75 29.75 0 0 1 27.38 11.64M25.96 14.53A29.75 29.75 0 0 1 23.12 18.71M15.17 25.59A29.75 29.75 0 0 1 11.08 27.61M-8.74 28.43A29.75 29.75 0 0 1 -23.82 -17.82"/><path d="M-20 -26.68A33.34 33.34 0 0 1 -19.31 -27.18M-24.02 -23.13A33.35 33.35 0 0 1 -22.35 -24.75M1.13 -33.33A33.34 33.34 0 0 1 4.62 -33.02M32.04 -9.25A33.35 33.35 0 0 1 33.35 0.28M28.62 17.11A33.35 33.35 0 0 1 26.81 19.82M-9.57 31.94A33.35 33.35 0 0 1 -21.4 25.57M-29.98 14.61A33.35 33.35 0 0 1 -28.55 -17.24M-16.66 -28.89A33.35 33.35 0 0 1 -1.91 -33.29"/><path d="M36 -8.34A36.95 36.95 0 0 1 36.77 -3.73M-8.93 35.8A36.9 36.9 0 0 1 -19 31.63M-33.87 14.64A36.9 36.9 0 0 1 -34.78 12.31M-35.57 9.79A36.9 36.9 0 0 1 -33.33 -15.82M-17.66 -32.4A36.9 36.9 0 0 1 -3.87 -36.7"/><path d="M-11.02 38.97A40.5 40.5 0 0 1 -20.41 34.98M-13.35 -38.23A40.5 40.5 0 0 1 -6.18 -40.02M-40.43 2.26A40.5 40.5 0 0 1 -38.23 -13.35"/><path d="M-16.74 40.79A44.09 44.09 0 0 1 -19.01 39.78M-43.69 -5.88A44.09 44.09 0 0 1 -41.8 -14.02"/><path d="M-46.69 -8.38A47.43 47.43 0 0 1 -45.6 -13.05"/></g></svg></div><svg viewBox="-50.6 -50.6 101.2 101.2" aria-hidden="true"><g fill="none" stroke="#15488f"><circle r="50.35" stroke-width="0.76" stroke-opacity=".8"/><path d="M0 -50.6V-5M0 5V50.6M-50.6 0H-5M5 0H50.6" stroke-width="0.51" stroke-opacity=".25"/></g><rect x="-2.84" y="-2.84" width="5.68" height="5.68" fill="#15488f"/></svg></div><div class="nr-row on" data-n="0" data-a="32.3" style="top:0px;--d:0.2s"><i class="ln" style="left:61px;width:63px"></i><a href="#top"><span class="hd">Training</span><b>Successful candidates in the FEAST test</b></a><i class="nr-spot" style="left:48px;top:38px"><svg viewBox="-24 -24 48 48" fill="none" stroke="currentColor" aria-hidden="true"><circle r="15" fill="var(--bg-c)" stroke="none" opacity=".7"/><circle class="nr-ping" r="11" stroke-width="1.5"/><circle class="nr-lock" r="11" stroke-width="1.5"/><path d="M4.6 0C4.6 .5 3.9 .7 3 .7H1.2L-1.3 4.4H-2.4L-1.1 .7H-3L-4 2H-4.8L-4.2 0L-4.8 -2H-4L-3 -.7H-1.1L-2.4 -4.4H-1.3L1.2 -.7H3C3.9 -.7 4.6 -.5 4.6 0Z" transform="rotate(-30) scale(1.7)" fill="currentColor" stroke="none"/></svg></i></div><div class="nr-row" data-n="1" data-a="90.0" style="top:76px;--d:0.35s"><i class="ln" style="left:91px;width:33px"></i><a href="#top"><span class="hd">Recruitment</span><b>Winning candidate for Manager of DATS</b></a><i class="nr-spot" style="left:78px;top:38px"><svg viewBox="-24 -24 48 48" fill="none" stroke="currentColor" aria-hidden="true"><circle r="15" fill="var(--bg-c)" stroke="none" opacity=".7"/><circle class="nr-ping" r="11" stroke-width="1.5"/><circle class="nr-lock" r="11" stroke-width="1.5"/><path d="M4.6 0C4.6 .5 3.9 .7 3 .7H1.2L-1.3 4.4H-2.4L-1.1 .7H-3L-4 2H-4.8L-4.2 0L-4.8 -2H-4L-3 -.7H-1.1L-2.4 -4.4H-1.3L1.2 -.7H3C3.9 -.7 4.6 -.5 4.6 0Z" transform="rotate(8) scale(1.7)" fill="currentColor" stroke="none"/></svg></i></div><div class="nr-row" data-n="2" data-a="147.7" style="top:152px;--d:0.5s"><i class="ln" style="left:61px;width:63px"></i><a href="#top"><span class="hd">Recruitment</span><b>Winning candidate for Manager of DTEK</b></a><i class="nr-spot" style="left:48px;top:38px"><svg viewBox="-24 -24 48 48" fill="none" stroke="currentColor" aria-hidden="true"><circle r="15" fill="var(--bg-c)" stroke="none" opacity=".7"/><circle class="nr-ping" r="11" stroke-width="1.5"/><circle class="nr-lock" r="11" stroke-width="1.5"/><path d="M4.6 0C4.6 .5 3.9 .7 3 .7H1.2L-1.3 4.4H-2.4L-1.1 .7H-3L-4 2H-4.8L-4.2 0L-4.8 -2H-4L-3 -.7H-1.1L-2.4 -4.4H-1.3L1.2 -.7H3C3.9 -.7 4.6 -.5 4.6 0Z" transform="rotate(36) scale(1.7)" fill="currentColor" stroke="none"/></svg></i></div><a class="nm-all" href="#top">All news <svg class="go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></a></div></div><a class="mm-l" href="#top">Careers</a><a class="btn pri mm-c" href="#top">Contact</a></nav></div><div class="in">
+        <a class="brand" href="#top" aria-label="KANS, Kosovo Air Navigation Services, home"><svg class="logo" aria-hidden="true"><use href="#kans-logo"/></svg><svg class="mark" aria-hidden="true"><use href="#kans-mark"/></svg><svg class="word" aria-hidden="true"><use href="#kans-word"/></svg></a>
+        <nav class="nav" aria-label="Main"><a href="#top">About</a><a href="#top">Services</a><a href="#top">Pilots</a><a href="#top">Drones</a><button class="nm-btn" type="button" aria-expanded="false" aria-controls="nm-11">News<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5l3 3 3-3"></path></svg></button><a href="#top">Careers</a></nav>
+        <div class="hr"><nav class="langs mono" aria-label="Language"><a href="#top" lang="sq" aria-label="Shqip">SQ</a><a class="on" href="#top" lang="en" aria-label="English" aria-current="true">EN</a><a href="#top" lang="sr" aria-label="Srpski">SR</a></nav><a class="btn alt sm" href="#top">Contact</a><button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mm"><svg class="b" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4.5h12M2 8h12M2 11.5h12"></path></svg><svg class="x" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"></path></svg><span>Menu</span></button></div>
+      </div>
+    </header>
+    <div class="film">
+      <div class="glow" aria-hidden="true"></div>
+      <video class="vid" ref="{{ setVid }}" data-src="media/hero-desktop.mp4?v=6" data-small="media/hero-phone.mp4?v=6" data-fast="media/hero-fast.mp4?v=6" poster="media/hero-poster.jpg?v=6" muted playsinline preload="auto" aria-label="The view from inside the control tower, following an aircraft as it takes off, then another as it lands"></video>
+    </div>
+    <div class="in copy">
+      <h1>From <span style="white-space: nowrap">take-off</span> to landing, guided by KANS</h1>
+      <p>Each departure from Pristina International is cleared by the tower, then handed to approach control as it climbs.</p>
+      <div class="acts">
+        <a class="btn pri" href="#top">Our services</a>
+        <a class="btn alt" href="#top">Information for pilots</a>
+      </div>
+    </div>
+  </div>
+</section>
+<nav class="c-fly" aria-label="Before you fly">
+  <div class="in">
+    <div class="row rv">
+      <div class="lab">Before<br>you fly</div>
+      <a href="#top"><b>eAIP <svg class="go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></b><small>Electronic Aeronautical Information Publication, with routes, procedures and notices</small></a>
+      <a href="#top"><b>NATO SPINS <svg class="go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></b><small>Special instructions issued for operations in Kosovo airspace</small></a>
+      <a href="#top"><b>Drone and UAS zones <svg class="go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></b><small>Restricted areas, including around the airport. Check before every flight</small></a>
+    </div>
+  </div>
+</nav>
+<section class="c-serv">
+  <div class="in">
+    <div class="top rv"><h2 class="h2">The services behind every flight</h2><p class="lead" style="justify-self: end;">Each one plays a part, from planning on the ground to landing at Pristina.</p></div>
+    <div class="c-tiles">
+      <a class="c-tile rv" href="#top"><div class="art"><svg class="ill" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="240" fill="#1b1a33"/>
+<g fill="none" stroke="#f1f0f8" stroke-opacity=".16"><circle cx="160" cy="128" r="46"/><circle cx="160" cy="128" r="92" stroke-dasharray="2 6"/><circle cx="160" cy="128" r="138" stroke-dasharray="2 6"/><path d="M0 128H320M160 0V240" stroke-opacity=".08"/></g>
+<path d="M196 -10 L128 250" stroke="#f1f0f8" stroke-opacity=".35" stroke-dasharray="3 5" fill="none"/>
+<path d="M165.5 107 L154.5 149" stroke="#f1f0f8" stroke-width="5" stroke-linecap="butt"/>
+<path d="M165.5 107 L154.5 149" stroke="#1b1a33" stroke-width="1" stroke-dasharray="4 4"/>
+<g fill="none" stroke="#f1f0f8" stroke-opacity=".5"><path d="M176 86 l5 -9 l5 9z"/><path d="M139 172 l5 -9 l5 9z"/></g>
+<g class="ill-fly ill-a1"><circle r="3.5" fill="#d6aa55"/><circle class="ill-ring" r="7" fill="none" stroke="#d6aa55"/><path d="M4 -4 L16 -14 H40" fill="none" stroke="#d6aa55" stroke-opacity=".7"/><path d="M19 -19H36M19 -23H30" stroke="#f1f0f8" stroke-opacity=".7"/></g>
+<g class="ill-fly ill-a2"><circle r="3" fill="#2ec4e6"/><path d="M-4 4 L-14 14 H-38" fill="none" stroke="#2ec4e6" stroke-opacity=".7"/><path d="M-36 19H-18M-36 23H-25" stroke="#f1f0f8" stroke-opacity=".6"/></g>
+<g class="ill-fly ill-a3"><circle r="3" fill="#f1f0f8"/><path d="M4 4 L12 12 H32" fill="none" stroke="#f1f0f8" stroke-opacity=".5"/></g>
+</svg><b>ATC</b></div><div class="tx"><h3>Air traffic control</h3><p>Controllers keep aircraft safely separated in the airspace we manage.</p></div></a>
+      <a class="c-tile rv" href="#top"><div class="art"><div class="cns"><svg viewBox="-55 -55 110 110" aria-hidden="true" style="opacity:.5"><g transform="scale(0.9)"><g fill="none" stroke="#fff" stroke-width="1.45" stroke-linecap="round"><circle r="8.27"/><circle r="15.43"/><path d="M1.72 22.51A22.57 22.57 0 1 1 5.74 21.83"/><path d="M-3.15 25.96A26.15 26.15 0 1 1 11.57 -23.46M17.97 -18.99A26.15 26.15 0 0 1 20.02 -16.83M23.59 -11.3A26.15 26.15 0 0 1 18.41 18.57M16.11 20.6A26.15 26.15 0 0 1 7.34 25.1"/><path d="M-21.91 -20.12A29.75 29.75 0 0 1 7.46 -28.8M28.5 -8.53A29.75 29.75 0 0 1 27.38 11.64M25.96 14.53A29.75 29.75 0 0 1 23.12 18.71M15.17 25.59A29.75 29.75 0 0 1 11.08 27.61M-8.74 28.43A29.75 29.75 0 0 1 -23.82 -17.82"/><path d="M-20 -26.68A33.34 33.34 0 0 1 -19.31 -27.18M-24.02 -23.13A33.35 33.35 0 0 1 -22.35 -24.75M1.13 -33.33A33.34 33.34 0 0 1 4.62 -33.02M32.04 -9.25A33.35 33.35 0 0 1 33.35 0.28M28.62 17.11A33.35 33.35 0 0 1 26.81 19.82M-9.57 31.94A33.35 33.35 0 0 1 -21.4 25.57M-29.98 14.61A33.35 33.35 0 0 1 -28.55 -17.24M-16.66 -28.89A33.35 33.35 0 0 1 -1.91 -33.29"/><path d="M36 -8.34A36.95 36.95 0 0 1 36.77 -3.73M-8.93 35.8A36.9 36.9 0 0 1 -19 31.63M-33.87 14.64A36.9 36.9 0 0 1 -34.78 12.31M-35.57 9.79A36.9 36.9 0 0 1 -33.33 -15.82M-17.66 -32.4A36.9 36.9 0 0 1 -3.87 -36.7"/><path d="M-11.02 38.97A40.5 40.5 0 0 1 -20.41 34.98M-13.35 -38.23A40.5 40.5 0 0 1 -6.18 -40.02M-40.43 2.26A40.5 40.5 0 0 1 -38.23 -13.35"/><path d="M-16.74 40.79A44.09 44.09 0 0 1 -19.01 39.78M-43.69 -5.88A44.09 44.09 0 0 1 -41.8 -14.02"/><path d="M-46.69 -8.38A47.43 47.43 0 0 1 -45.6 -13.05"/></g></g></svg><div class="cns-lit"><svg viewBox="-55 -55 110 110" aria-hidden="true"><g transform="scale(0.9)"><g fill="none" stroke="#fff" stroke-width="1.45" stroke-linecap="round"><circle r="8.27"/><circle r="15.43"/><path d="M1.72 22.51A22.57 22.57 0 1 1 5.74 21.83"/><path d="M-3.15 25.96A26.15 26.15 0 1 1 11.57 -23.46M17.97 -18.99A26.15 26.15 0 0 1 20.02 -16.83M23.59 -11.3A26.15 26.15 0 0 1 18.41 18.57M16.11 20.6A26.15 26.15 0 0 1 7.34 25.1"/><path d="M-21.91 -20.12A29.75 29.75 0 0 1 7.46 -28.8M28.5 -8.53A29.75 29.75 0 0 1 27.38 11.64M25.96 14.53A29.75 29.75 0 0 1 23.12 18.71M15.17 25.59A29.75 29.75 0 0 1 11.08 27.61M-8.74 28.43A29.75 29.75 0 0 1 -23.82 -17.82"/><path d="M-20 -26.68A33.34 33.34 0 0 1 -19.31 -27.18M-24.02 -23.13A33.35 33.35 0 0 1 -22.35 -24.75M1.13 -33.33A33.34 33.34 0 0 1 4.62 -33.02M32.04 -9.25A33.35 33.35 0 0 1 33.35 0.28M28.62 17.11A33.35 33.35 0 0 1 26.81 19.82M-9.57 31.94A33.35 33.35 0 0 1 -21.4 25.57M-29.98 14.61A33.35 33.35 0 0 1 -28.55 -17.24M-16.66 -28.89A33.35 33.35 0 0 1 -1.91 -33.29"/><path d="M36 -8.34A36.95 36.95 0 0 1 36.77 -3.73M-8.93 35.8A36.9 36.9 0 0 1 -19 31.63M-33.87 14.64A36.9 36.9 0 0 1 -34.78 12.31M-35.57 9.79A36.9 36.9 0 0 1 -33.33 -15.82M-17.66 -32.4A36.9 36.9 0 0 1 -3.87 -36.7"/><path d="M-11.02 38.97A40.5 40.5 0 0 1 -20.41 34.98M-13.35 -38.23A40.5 40.5 0 0 1 -6.18 -40.02M-40.43 2.26A40.5 40.5 0 0 1 -38.23 -13.35"/><path d="M-16.74 40.79A44.09 44.09 0 0 1 -19.01 39.78M-43.69 -5.88A44.09 44.09 0 0 1 -41.8 -14.02"/><path d="M-46.69 -8.38A47.43 47.43 0 0 1 -45.6 -13.05"/></g></g></svg></div><i class="cns-beam" style="width:92%"></i><svg viewBox="-55 -55 110 110" aria-hidden="true"><g fill="none" stroke="#8fe3f5" stroke-width=".5"><circle r="50.6" stroke-width=".7"/><path d="M50.6 0L46.6 0M49.83 8.79L47.47 8.37M47.55 17.31L45.29 16.49M43.82 25.3L40.36 23.3M38.76 32.53L36.92 30.98M32.53 38.76L30.98 36.92M25.3 43.82L23.3 40.36M17.31 47.55L16.49 45.29M8.79 49.83L8.37 47.47M0 50.6L0 46.6M-8.79 49.83L-8.37 47.47M-17.31 47.55L-16.49 45.29M-25.3 43.82L-23.3 40.36M-32.53 38.76L-30.98 36.92M-38.76 32.53L-36.92 30.98M-43.82 25.3L-40.36 23.3M-47.55 17.31L-45.29 16.49M-49.83 8.79L-47.47 8.37M-50.6 0L-46.6 0M-49.83 -8.79L-47.47 -8.37M-47.55 -17.31L-45.29 -16.49M-43.82 -25.3L-40.36 -23.3M-38.76 -32.53L-36.92 -30.98M-32.53 -38.76L-30.98 -36.92M-25.3 -43.82L-23.3 -40.36M-17.31 -47.55L-16.49 -45.29M-8.79 -49.83L-8.37 -47.47M-0 -50.6L-0 -46.6M8.79 -49.83L8.37 -47.47M17.31 -47.55L16.49 -45.29M25.3 -43.82L23.3 -40.36M32.53 -38.76L30.98 -36.92M38.76 -32.53L36.92 -30.98M43.82 -25.3L40.36 -23.3M47.55 -17.31L45.29 -16.49M49.83 -8.79L47.47 -8.37" stroke-opacity=".8"/><path d="M0 -50.6V-5M0 5V50.6M-50.6 0H-5M5 0H50.6" stroke-opacity=".3"/></g><g><rect x="-2.84" y="-2.84" width="5.68" height="5.68" fill="#fff"/></g><g fill="#ffcf70" stroke="#1d3b8a" stroke-width="1.3" paint-order="stroke"><circle class="cns-tr" cx="-46.31" cy="1" r="1.05" style="animation-duration:24s;animation-delay:-46.8s"/><circle class="cns-tr" cx="-43.4" cy="-3.69" r="1.05" style="animation-duration:24s;animation-delay:-45.6s"/><circle class="cns-tr" cx="-40.1" cy="-8.23" r="1.05" style="animation-duration:24s;animation-delay:-44.4s"/><circle class="cns-tr" cx="-36.44" cy="-12.46" r="1.05" style="animation-duration:24s;animation-delay:-43.2s"/><circle class="cns-tr" cx="-32.41" cy="-16.3" r="1.05" style="animation-duration:24s;animation-delay:-42s"/><circle class="cns-tr" cx="-27.92" cy="-19.72" r="1.05" style="animation-duration:24s;animation-delay:-40.8s"/><circle class="cns-tr" cx="-23.15" cy="-22.54" r="1.05" style="animation-duration:24s;animation-delay:-39.6s"/><circle class="cns-tr" cx="-18.03" cy="-24.76" r="1.05" style="animation-duration:24s;animation-delay:-38.4s"/><circle class="cns-tr" cx="-12.64" cy="-26.37" r="1.05" style="animation-duration:24s;animation-delay:-37.2s"/><circle class="cns-tr" cx="-7.17" cy="-27.32" r="1.05" style="animation-duration:24s;animation-delay:-36s"/><circle class="cns-tr" cx="-1.59" cy="-27.72" r="1.05" style="animation-duration:24s;animation-delay:-34.8s"/><circle class="cns-tr" cx="4.02" cy="-27.6" r="1.05" style="animation-duration:24s;animation-delay:-33.6s"/><circle class="cns-tr" cx="9.57" cy="-27.05" r="1.05" style="animation-duration:24s;animation-delay:-32.4s"/><circle class="cns-tr" cx="15.11" cy="-26.13" r="1.05" style="animation-duration:24s;animation-delay:-31.2s"/><circle class="cns-tr" cx="20.54" cy="-24.92" r="1.05" style="animation-duration:24s;animation-delay:-30s"/><circle class="cns-tr" cx="25.93" cy="-23.46" r="1.05" style="animation-duration:24s;animation-delay:-28.8s"/><circle class="cns-tr" cx="31.32" cy="-21.78" r="1.05" style="animation-duration:24s;animation-delay:-27.6s"/><circle class="cns-tr" cx="36.57" cy="-19.98" r="1.05" style="animation-duration:24s;animation-delay:-26.4s"/><circle class="cns-tr" cx="41.8" cy="-18.04" r="1.05" style="animation-duration:24s;animation-delay:-25.2s"/></g><g class="cns-go " style="offset-path:path('M-49 6C-26 -40 12 -30 47 -16');offset-rotate:auto;animation-duration:24s;animation-delay:0s"><g fill="none" stroke="#ffcf70" stroke-width="1.2"><circle r="10.25" class="cns-reply" style="animation-duration:24s;animation-delay:-19.2s"/><circle r="10.25" class="cns-reply cns-still" style="animation-duration:24s;animation-delay:-12.3s"/><circle r="10.25" class="cns-reply" style="animation-duration:24s;animation-delay:-5.27s"/></g><path d="M4.6 0C4.6 .5 3.9 .7 3 .7H1.2L-1.3 4.4H-2.4L-1.1 .7H-3L-4 2H-4.8L-4.2 0L-4.8 -2H-4L-3 -.7H-1.1L-2.4 -4.4H-1.3L1.2 -.7H3C3.9 -.7 4.6 -.5 4.6 0Z" transform="scale(1.25)" fill="#ffcf70" stroke="#1d3b8a" stroke-width="1.5" stroke-linejoin="round" paint-order="stroke"/></g></svg></div><b>CNS</b></div><div class="tx"><h3>Communication, navigation and surveillance</h3><p>Radio, navigation aids and radar that connect pilots and controllers.</p></div></a>
+      <a class="c-tile rv" href="#top"><div class="art"><svg class="ill" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="240" fill="#efe9da"/>
+<g stroke="#1b1a33" stroke-opacity=".1"><path d="M0 40H320M0 80H320M0 120H320M0 160H320M0 200H320M40 0V240M80 0V240M120 0V240M160 0V240M200 0V240M240 0V240M280 0V240"/></g>
+<path d="M-10 70 C 60 30, 120 60, 150 20" fill="none" stroke="#244aa5" stroke-opacity=".5" stroke-dasharray="8 4 2 4"/>
+<path d="M190 250 C 210 190, 280 190, 330 150" fill="none" stroke="#244aa5" stroke-opacity=".5" stroke-dasharray="8 4 2 4"/>
+<circle cx="228" cy="78" r="42" fill="#244aa5" fill-opacity=".07" stroke="#244aa5" stroke-opacity=".6"/>
+<path class="ill-route" d="M34 204 L92 176 L138 128 L186 112 L228 78" fill="none" stroke="#1b1a33" stroke-width="1.6" pathLength="100"/>
+<g fill="#efe9da" stroke="#1b1a33" stroke-width="1.4"><path d="M34 198 l6 10 h-12z"/><path d="M92 170 l6 10 h-12z"/><path d="M138 122 l6 10 h-12z"/><path d="M186 106 l6 10 h-12z"/></g>
+<g stroke="#1b1a33" stroke-width="1.4"><circle cx="228" cy="78" r="7" fill="#efe9da"/><path d="M230.5 68 L225.5 88" stroke-width="2.4"/></g>
+<g stroke="#1b1a33" stroke-opacity=".55"><path d="M40 186h22M40 191h14M100 158h22M100 163h14M146 146h22M146 151h14M240 96h26M240 101h16"/></g>
+<g fill="none" stroke="#1b1a33" stroke-opacity=".6"><circle cx="274" cy="192" r="20"/><path class="ill-rose" d="M274 166 L278 192 L274 218 L270 192 Z" fill="#1b1a33" fill-opacity=".8" stroke="none"/><path d="M274 170v-6M248 192h6M294 192h6"/></g>
+<circle class="ill-dot" r="4" fill="#d09a2d"/>
+</svg><b>AIS</b></div><div class="tx"><h3>Aeronautical information</h3><p>The eAIP and the information every flight needs to plan safely.</p></div></a>
+      <a class="c-tile rv" href="#top"><div class="art"><svg class="ill" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="240" fill="#dce6f1"/>
+<g fill="none" stroke="#1b1a33" stroke-opacity=".5" stroke-width="1.2">
+<path class="ill-iso" d="M-20 60 C 60 20, 130 90, 200 50 S 300 30, 340 60"/>
+<path class="ill-iso ill-i2" d="M-20 100 C 50 60, 130 130, 205 90 S 300 70, 340 104"/>
+<path class="ill-iso ill-i3" d="M-20 144 C 50 106, 120 176, 205 132 S 300 116, 340 150"/>
+<path class="ill-iso ill-i4" d="M-20 190 C 50 150, 120 222, 205 176 S 300 164, 340 196"/>
+</g>
+<g class="ill-sun"><circle cx="246" cy="62" r="17" fill="#d6aa55"/><g stroke="#b98a2c" stroke-width="1.6" stroke-linecap="round"><path d="M246 34v-8M246 98v-8M218 62h-8M282 62h-8M226.2 42.2l-5.6-5.6M271.4 87.4l-5.6-5.6M226.2 81.8l-5.6 5.6M271.4 36.6l-5.6 5.6"/></g></g>
+<g class="ill-cloud"><path d="M96 150 h92 a20 20 0 0 0 2 -40 a30 30 0 0 0 -56 -10 a22 22 0 0 0 -36 16 a17 17 0 0 0 -2 34z" fill="#f6f9fc" stroke="#1b1a33" stroke-width="1.5" stroke-linejoin="round"/></g>
+<g stroke="#244aa5" stroke-width="2" stroke-linecap="round"><path class="ill-rain" d="M118 164l-5 13"/><path class="ill-rain ill-r2" d="M144 164l-5 13"/><path class="ill-rain ill-r3" d="M170 164l-5 13"/></g>
+<g fill="none" stroke="#1b1a33" stroke-width="1.4" stroke-linecap="round"><path d="M40 214 L72 196 M72 196 l2 -10 M64 200.500 l2 -10 M56 205 l1.500 -6"/><circle cx="38" cy="215" r="3" fill="#dce6f1"/></g>
+</svg><b>METEO</b></div><div class="tx"><h3>Aviation weather</h3><p>Observations and forecasts for safe flight, day and night.</p></div></a>
+    </div>
+  </div>
+</section>
+<section class="c-blue">
+  <div class="in">
+    <div class="txt rv"><span class="mono">Air traffic</span><h2>Traffic recovered fully in 2021</h2><p>Flight operations in Kosovo’s airspace fell in 2020 and returned above 2019 levels in 2021, the latest year KANS has published.</p><div class="sp"><span><b>17,804</b>Commercial</span><span><b>4,172</b>Military and VFR</span></div></div>
+    <div class="c-arcs" role="img" aria-label="Total operations: 2019, 21,630; 2020, 12,757; 2021, 21,976">
+      <div class="c-arc"><b>21,630</b><span class="mono">2019</span><i style="height: 374px;"></i></div>
+      <div class="c-arc"><b>12,757</b><span class="mono">2020</span><i style="height: 220px;"></i></div>
+      <div class="c-arc now"><b>21,976</b><span class="mono">2021</span><i style="height: 380px;"></i></div>
+    </div>
+  </div>
+</section>
+<section class="c-about">
+  <div class="in">
+    <div class="ph" role="img" aria-label="Pristina control tower seen from above">
+      <svg class="rings" viewBox="-400 -400 800 800" aria-hidden="true"><g fill="none" stroke="#f1f0f8"><circle r="150"/><circle r="225"/><circle r="300"/><circle r="375"/></g><circle class="ping" r="375" fill="none" stroke="#f0c873"/></svg>
+      <div class="arch"><div class="im"><i class="lamp"></i></div></div>
+    </div>
+    <div class="tx">
+      <h2 class="rv">A public agency of the Republic of Kosovo</h2>
+      <p class="since rv"><b>2016</b><span>KANS became an agency under Law&nbsp;No.&nbsp;04/L-250.</span></p>
+      <div class="scope rv">
+        <h3>The law applies to</h3>
+        <p>Every aircraft in general air traffic in the territory and airspace of the Republic of Kosovo</p>
+        <p>Any other airspace where Kosovo is responsible for air navigation services</p>
+      </div>
+      <a class="cta rv" href="#top">About the agency <svg class="go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></a>
+    </div>
+  </div>
+</section>
+<section class="c-ask">
+  <div class="in">
+    <div class="say">
+      <h2 class="rv">Do you have any questions?</h2>
+      <svg class="trip" viewBox="0 0 420 190" aria-hidden="true"><mask id="trip-m" maskUnits="userSpaceOnUse" x="0" y="0" width="420" height="190"><path class="trail" d="M4 176 C 120 176, 190 150, 250 100 S 350 24, 404 16" pathLength="1" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="1 1"/></mask><path mask="url(#trip-m)" d="M4 176 C 120 176, 190 150, 250 100 S 350 24, 404 16" fill="none" stroke="#1b1a33" stroke-width="1.8" stroke-dasharray="2 8" stroke-linecap="round"/><circle cx="4" cy="176" r="4" fill="#1b1a33"/><g class="fly"><path transform="rotate(90) scale(1.5) translate(-11.5 -12)" fill="#1b1a33" d="M21 16v-2l-8-5V3.500a1.500 1.500 0 0 0-3 0V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500l8 2.500z"/></g></svg>
+    </div>
+    <div class="box">
+      <a class="rv" href="tel:+383385958100"><span>Call us</span><b>038 59 58 100</b><i><svg class="go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></i></a>
+      <a class="rv" href="mailto:info.ashna@rks-gov.net"><span>Write to us</span><b>info.ashna@rks-gov.net</b><i><svg class="go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></i></a>
+      <a class="rv" href="https://www.google.com/maps/search/?api=1&amp;query=Vrell%C3%AB%2C%20Lypjan%2010070%2C%20Kosovo" target="_blank" rel="noopener"><span>Visit us</span><b>Vrellë, Lypjan 10070</b><i><svg class="go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></i></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ftr">
+  <div class="in f-grid">
+    <div>
+      <a class="brand" href="#top" aria-label="KANS, Kosovo Air Navigation Services, home"><svg class="logo" aria-hidden="true"><use href="#kans-logo"/></svg></a>
+      <p>Vrellë, Lypjan 10070, Republic of Kosovo<br>038 59 58 100<br>info.ashna@rks-gov.net</p>
+    </div>
+    <div><h4>Before you fly</h4><ul><li><a href="#top">eAIP</a></li><li><a href="#top">NATO SPINS</a></li><li><a href="#top">Drone and UAS zones</a></li></ul></div>
+    <div><h4>Agency</h4><ul><li><a href="#top">About KANS</a></li><li><a href="#top">Publications</a></li><li><a href="#top">Bulletin No. 9</a></li><li><a href="#top">Careers</a></li></ul></div>
+    <div><h4>Policies</h4><ul><li><a href="#top">Privacy policy</a></li><li><a href="#top">Quality policy</a></li><li><a href="#top">Cookie policy</a></li><li><a href="#top">Webmail</a></li></ul></div>
+  </div>
+  <div class="f-base"><div class="in"><span>© 2026 Agjencia e Shërbimeve të Navigacionit Ajror</span><a class="made" href="https://bbros.eu" aria-label="Made with love by BBros"><span>Made with</span><span class="heart" aria-hidden="true">❤️</span><span>by</span><svg class="bb" viewBox="0 0 121 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.7951 23.8136V19.2651C15.7975 19.2651 19.0466 16.0129 19.0466 12.0064C19.0466 8.00002 15.7975 4.74775 11.7951 4.74775V0.1875C18.3049 0.1875 23.6023 5.49012 23.6023 11.9947C23.6023 18.4992 18.3049 23.8018 11.8069 23.8018L11.7951 23.8136Z"/><path d="M0 0.1875C6.5216 0.1875 11.7954 5.47833 11.7954 11.9947C11.7954 18.511 6.5216 23.8136 0 23.8136V0.1875Z"/><path d="M41.8495 5.77292C46.3228 5.77292 49.819 9.27265 49.819 14.7284C49.819 20.1842 46.3228 23.8136 41.8495 23.8136C39.1066 23.8136 37.1525 22.5527 36.0813 21.0327V23.519H31.6668V0.1875H36.0813V8.61277C37.1525 6.99841 39.2008 5.77292 41.8495 5.77292ZM40.684 9.64972C38.3179 9.64972 36.0813 11.4762 36.0813 14.7874C36.0813 18.0986 38.3179 19.925 40.684 19.925C43.0502 19.925 45.3104 18.0279 45.3104 14.7167C45.3104 11.4055 43.0737 9.63794 40.684 9.63794V9.64972Z"/><path d="M63.2034 5.77292C67.6767 5.77292 71.1729 9.27265 71.1729 14.7284C71.1729 20.1842 67.6767 23.8136 63.2034 23.8136C60.4606 23.8136 58.5064 22.5527 57.4352 21.0327V23.519H53.0208V0.1875H57.4352V8.61277C58.5064 6.99841 60.5547 5.77292 63.2034 5.77292ZM62.038 9.64972C59.6718 9.64972 57.4352 11.4762 57.4352 14.7874C57.4352 18.0986 59.6718 19.925 62.038 19.925C64.4041 19.925 66.6643 18.0279 66.6643 14.7167C66.6643 11.4055 64.4277 9.63794 62.038 9.63794V9.64972Z"/><path d="M78.7893 23.5312H74.3749V6.05611H78.7893V8.76634C79.8959 6.96345 81.7205 5.79688 84.1455 5.79688V10.4396H82.9801C80.3667 10.4396 78.7893 11.453 78.7893 14.8231V23.5312Z"/><path d="M94.8579 23.8142C89.8195 23.8142 86.0054 20.2791 86.0054 14.7879C86.0054 9.2968 89.949 5.76172 94.9874 5.76172C100.026 5.76172 103.969 9.26144 103.969 14.7879C103.969 20.3145 99.9315 23.8142 94.8579 23.8142ZM94.8579 19.9609C97.1887 19.9609 99.4253 18.2523 99.4253 14.7879C99.4253 11.3236 97.2475 9.61495 94.9167 9.61495C92.5859 9.61495 90.4787 11.2882 90.4787 14.7879C90.4787 18.2877 92.4917 19.9609 94.8579 19.9609Z"/><path d="M113.893 23.8142C109.514 23.8142 106.453 21.2571 106.265 18.0049H110.703C110.856 19.3246 112.092 20.338 113.858 20.338C115.624 20.338 116.53 19.5485 116.53 18.5351C116.53 15.4125 106.665 17.4039 106.665 10.9936C106.665 8.09487 109.243 5.76172 113.563 5.76172C117.884 5.76172 120.332 8.05952 120.591 11.5357H116.365C116.236 10.1806 115.164 9.26144 113.434 9.26144C111.798 9.26144 110.95 9.92133 110.95 10.9347C110.95 14.1163 120.627 12.1366 120.744 18.5351C120.744 21.5282 118.131 23.8024 113.881 23.8024L113.893 23.8142Z"/></svg></a></div></div>
+</footer>
+</div>
+<script>
+class DCLogic { constructor(){ this.props = {}; this.state = null; } setState(s){ this.state = Object.assign({}, this.state || {}, s); } }
+class Component extends DCLogic {
+  renderVals() {
+    if (!this._h) this._h = { setVid: (el) => { if (el && el !== this.vid) { this.vid = el; this._start(); } } };
+    return Object.assign({}, this._h, { modeCls: 'day' });
+  }
+  componentDidMount() {
+    this._mounted = true;
+    if (!this.vid) this.vid = document.querySelector('.stage video.vid');
+    this._start();
+  }
+  _reveal(root, tries) {
+    if (this._rv || this._rvOff || !root || (this._rvT && tries === undefined)) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const M = window.Motion;
+    if (!M || !M.inView) {
+      tries = tries || 0;
+      if (tries === 10 && !document.querySelector('script[data-motion]')) { const s = document.createElement('script'); s.src = 'js/motion.min.js'; s.setAttribute('data-motion', ''); document.head.appendChild(s); }
+      this._rvT = tries < 80 ? setTimeout(() => this._reveal(root, tries + 1), 100) : 0;
+      return;
+    }
+    this._rv = [];
+    let batch = [], raf = 0;
+    const shown = new Set();
+    const flush = () => {
+      raf = 0;
+      const els = batch.map((el) => ({ el, r: el.getBoundingClientRect() })).sort((a, b) => (a.r.top - b.r.top) || (a.r.left - b.r.left)); batch = [];
+      els.forEach((o, i) => { o.el._rvA = M.animate(o.el, { opacity: [0, 1], y: [64, 0] }, { duration: 1, delay: Math.min(i, 6) * .12, ease: [.22, 1, .36, 1] }); });
+    };
+    const waiting = new Set();
+    const ready = (el) => {
+      const r = el.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.top >= vh || r.bottom <= 0) return false;
+      return vh > 2000 || r.top < vh * .84 || r.bottom <= vh - 4;
+    };
+    const show = (el) => { waiting.delete(el); shown.add(el); batch.push(el); if (!raf) raf = requestAnimationFrame(flush); };
+    const check = () => waiting.forEach((el) => { if (ready(el)) show(el); });
+    document.addEventListener('scroll', check, { passive: true, capture: true });
+    const watch = (el) => {
+      el.style.opacity = '0';
+      const stop = M.inView(el, () => { stop(); if (ready(el)) show(el); else waiting.add(el); }, { amount: .1 });
+      el._rvS = stop;
+    };
+    const all = Array.from(root.querySelectorAll('.rv, .f-grid > div'));
+    all.forEach(watch);
+    const again = () => {
+      shown.forEach((el) => {
+        if (el.getBoundingClientRect().top < window.innerHeight) return;
+        shown.delete(el); if (el._rvA && el._rvA.stop) el._rvA.stop(); el.style.transform = ''; watch(el);
+      });
+      check();
+    };
+    window.addEventListener('resize', again);
+    this._traffic(root, M);
+    this._agency(root, M);
+    this._trip(root, M);
+    this._rv.push(() => { window.removeEventListener('resize', again); document.removeEventListener('scroll', check, { capture: true }); all.forEach((el) => el._rvS && el._rvS()); });
+  }
+  _trip(root, M) {
+    const svg = root.querySelector('.c-ask .trip'); if (!svg) return;
+    const fly = svg.querySelector('.fly'), trail = svg.querySelector('.trail'); let run;
+    const put = (v) => { fly.style.offsetDistance = v * 100 + '%'; trail.style.strokeDashoffset = 1 - v; };
+    put(0);
+    const stop = M.inView(svg, () => { stop(); run = M.animate(0, 1, { duration: 2.4, delay: .3, ease: [.45, 0, .2, 1], onUpdate: put }); }, { amount: .5 });
+    this._rv.push(() => { stop(); if (run) run.stop(); });
+  }
+  _agency(root, M) {
+    const ph = root.querySelector('.c-about .ph'); if (!ph) return;
+    const arch = ph.querySelector('.arch'), im = ph.querySelector('.im'); let rise;
+    arch.style.transform = 'translateY(101%)';
+    const stop = M.inView(ph, () => { stop(); rise = M.animate(arch, { y: ['101%', '0%'] }, { duration: 1.3, ease: [.22, 1, .36, 1] }); }, { amount: .15 });
+    const drift = M.scroll(M.animate(im, { y: ['0%', '-11%'] }, { ease: 'linear' }), { target: ph, offset: ['start end', 'end start'] });
+    this._rv.push(() => { stop(); drift(); if (rise) rise.stop(); });
+  }
+  _traffic(root, M) {
+    const box = root.querySelector('.c-arcs'); if (!box) return;
+    const runs = [], out = [.22, 1, .36, 1], swing = [.6, 0, .25, 1];
+    const go = (...a) => { const r = M.animate(...a); runs.push(r); return r; };
+    const num = (el) => parseInt(el.textContent.replace(/\D/g, ''), 10);
+    const put = (el, v) => { el.textContent = Math.round(v).toLocaleString('en-US'); };
+    const count = (el, from, to, o) => go(from, to, Object.assign({ onUpdate: (v) => put(el, v) }, o));
+    const cols = Array.from(box.querySelectorAll('.c-arc')).map((el) => {
+      const b = el.querySelector('b'), bar = el.querySelector('i');
+      return { el, b, tag: [b, el.querySelector('span')], h: parseFloat(bar.style.height), n: num(b) };
+    });
+    const [was, dip, now] = cols;
+    cols.forEach((c) => { c.el.style.transform = 'translateY(' + (c.h + 2) + 'px)'; c.tag.forEach((t) => { t.style.opacity = '0'; }); });
+    box.style.setProperty('--level', '0');
+    const tag = (c, delay) => c.tag.forEach((t) => go(t, { opacity: [0, 1] }, { duration: .4, delay }));
+    const stopBars = M.inView(box, () => {
+      stopBars();
+      go(was.el, { y: [was.h + 2, 0] }, { duration: 1.1, ease: out });
+      count(was.b, 0, was.n, { duration: 1.1, ease: out }); tag(was, .1);
+      go(dip.el, { y: [dip.h + 2, dip.h - was.h] }, { duration: 1.1, ease: out }).then(() => go(dip.el, { y: [dip.h - was.h, 0] }, { duration: 1.1, ease: swing }));
+      put(dip.b, was.n); count(dip.b, was.n, dip.n, { duration: 1.1, delay: 1.1, ease: swing }); tag(dip, 1.1);
+      go(now.el, { y: [now.h + 2, 0] }, { duration: 1.5, delay: 2, ease: out });
+      put(now.b, dip.n); count(now.b, dip.n, now.n, { duration: 1.5, delay: 2, ease: out }); tag(now, 2.1);
+      go(0, 1, { duration: 1.1, delay: 2.1, ease: swing, onUpdate: (v) => box.style.setProperty('--level', v) });
+    }, { amount: .4 });
+    const stops = Array.from(root.querySelectorAll('.c-blue .sp b')).map((el) => {
+      const n = num(el), stop = M.inView(el, () => {
+        stop(); el.style.minWidth = el.offsetWidth + 'px';
+        count(el, 0, n, { duration: 1.6, delay: .2, ease: out }).then(() => { el.style.minWidth = ''; });
+      }, { amount: .5 });
+      return stop;
+    });
+    this._rv.push(() => { stopBars(); stops.forEach((s) => s()); runs.forEach((r) => r.stop && r.stop()); });
+  }
+  _menu(hdr) {
+    const ac = new AbortController(), on = (el, ev, f, o) => el.addEventListener(ev, f, Object.assign({ signal: ac.signal }, o));
+    const $ = (q) => hdr.querySelector(q), btn = $('.nm-btn'), nm = $('.nm'), card = nm.querySelector('.nr-card'), mbtn = $('.menu'), mm = $('.mm'), nbtn = $('.mm-news'), mn = $('.mm-n'), min = $('.mm-in');
+    let open = false, pinned = false, t = 0, at0 = 0;
+    const radar = (box) => {
+      const items = Array.from(box.querySelectorAll('[data-n]')); let a = null;
+      const pick = (i, sweep) => {
+        items.forEach((el, k) => el.classList.toggle('on', k === i));
+        const to = parseFloat(items[i].getAttribute('data-a'));
+        if (sweep && !this.calm) { box.style.setProperty('--t', '0s'); box.style.setProperty('--a', (to - 300) + 'deg'); box.getBoundingClientRect(); box.style.setProperty('--t', '1.5s'); a = to; }
+        else { a = a === null ? to : a + ((to - a + 540) % 360 + 360) % 360 - 180; box.style.setProperty('--t', '.8s'); }
+        box.style.setProperty('--a', a + 'deg');
+      };
+      items.forEach((el, i) => ['pointerenter', 'pointerdown', 'focusin'].forEach((ev) => on(el, ev, () => { if (!el.classList.contains('on')) pick(i); })));
+      return pick;
+    };
+    const big = radar(nm), small = radar(min), top = () => this.track.getBoundingClientRect().top;
+    const set = (v) => {
+      clearTimeout(t); if (v === open) return; open = v; if (!v) pinned = false; else { at0 = top(); big(0, true); }
+      btn.setAttribute('aria-expanded', v); nm.classList.toggle('open', v);
+    };
+    const later = (v, ms) => { clearTimeout(t); t = setTimeout(() => set(v), ms); };
+    const mouse = (e) => e.pointerType === 'mouse';
+    on(hdr, 'pointerover', (e) => {
+      if (!mouse(e)) return;
+      if (e.target.closest('.nm-btn')) return open ? clearTimeout(t) : later(true, 90);
+      if (!open) return clearTimeout(t);
+      if (!e.target.closest('.nav, .hr, .brand')) clearTimeout(t); else if (!pinned) later(false, 280);
+    });
+    on(hdr, 'pointerleave', (e) => { if (!mouse(e)) return; if (!open) clearTimeout(t); else if (!pinned) later(false, 280); });
+    on(btn, 'click', () => { if (open && pinned) return set(false); set(true); pinned = true; });
+    const news = (v) => { nbtn.setAttribute('aria-expanded', v); mn.classList.toggle('open', v); if (v) small(0, true); };
+    const isM = () => mm.classList.contains('open');
+    const setM = (v) => {
+      if (v === isM()) return; if (v) at0 = top(); else news(false);
+      mm.classList.toggle('open', v); mbtn.setAttribute('aria-expanded', v); mbtn.setAttribute('aria-label', v ? 'Close menu' : 'Open menu'); mbtn.querySelector('span').textContent = v ? 'Close' : 'Menu';
+    };
+    on(mbtn, 'click', () => setM(!isM()));
+    on(nbtn, 'click', () => news(nbtn.getAttribute('aria-expanded') !== 'true'));
+    const shut = () => { set(false); setM(false); };
+    on(hdr, 'keydown', (e) => {
+      if (e.key === 'Escape') { const b = open ? btn : isM() ? mbtn : null; if (b) { shut(); b.focus(); } return; }
+      if (e.key !== 'Tab') return;
+      const p = open ? nm : isM() ? mm : null, b = open ? btn : mbtn; if (!p) return;
+      const ls = Array.from(p.querySelectorAll('a, button')).filter((x) => getComputedStyle(x).visibility !== 'hidden'), el = document.activeElement;
+      const to = el === b && !e.shiftKey ? ls[0] : el === ls[0] && e.shiftKey ? b : el === ls[ls.length - 1] && !e.shiftKey ? (open ? b.nextElementSibling : b) : null;
+      if (to) { e.preventDefault(); to.focus(); }
+    });
+    on(document, 'pointerdown', (e) => { if (open && !card.contains(e.target) && !btn.contains(e.target)) set(false); if (isM() && !mm.contains(e.target) && !mbtn.contains(e.target)) setM(false); });
+    on(hdr, 'focusout', (e) => { const r = e.relatedTarget; if (!r) return; if (open && !nm.contains(r) && r !== btn) set(false); if (isM() && !mm.contains(r) && r !== mbtn) setM(false); });
+    on(document, 'scroll', () => { if ((open || isM()) && Math.abs(top() - at0) > 80) shut(); }, { passive: true, capture: true });
+    const wide = matchMedia('(max-width: 1100px)'); on(wide, 'change', shut);
+    this._menuOff = () => { clearTimeout(t); ac.abort(); };
+  }
+  _start() {
+    if (this._on || !this._mounted || !this.vid) return;
+    this._on = true;
+    const v = this.vid, $ = (s) => v.closest(s);
+    v.muted = true; v.defaultMuted = true; v.playsInline = true;
+    this.film = $('.film'); this.stage = $('.stage'); this.track = $('.hero'); this.copy = this.stage.querySelector('.copy');
+    this._reveal(this.stage.closest('.k'));
+    this.calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    this._menu(this.stage.querySelector('.hdr'));
+    this.cur = null;
+    this.at = { frames: 141, joins: 88, fps: 60 };
+    this.leg = 'first';
+    const touch = this.touch = !!(window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches), small = v.getAttribute('data-small');
+    const light = touch || (Math.min(screen.width, screen.height) <= 820 && window.innerHeight <= 2000);
+    const big = Math.max(screen.width, window.innerWidth) * (window.devicePixelRatio || 1) > 1700;
+    const src = ((light || !big) && small) || v.getAttribute('data-src'), fast = v.getAttribute('data-fast'); v.preload = 'auto';
+    const get = (url) => fetch(url).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => { const u = URL.createObjectURL(b); (this.urls = this.urls || []).push(u); return u; });
+    get(fast).then((u) => { if (!this._on) return; v._whole = true; v.src = u; v.load(); return get(src).then((s) => this._sharpen(s, small)); })
+      .catch(() => { if (this._on && !v.src) { v.src = small || src; v.load(); } });
+    this.probe = document.createElement('div');
+    this.probe.style.cssText = 'position:absolute;left:0;top:0;width:0;height:100lvh;visibility:hidden;pointer-events:none';
+    this.stage.appendChild(this.probe);
+    this._touch = () => this._prime();
+    addEventListener('touchstart', this._touch, { passive: true }); addEventListener('touchend', this._touch, { passive: true }); addEventListener('pointerdown', this._touch, { passive: true });
+    this._hide = () => { if (document.hidden && !this.still) v.pause(); }; document.addEventListener('visibilitychange', this._hide);
+    this._layout = () => this.layout();
+    addEventListener('resize', this._layout);
+    this._meta = () => { this._seekable(v); this._play(); };
+    v.addEventListener('loadedmetadata', this._meta);
+    if (v.readyState >= 1) this._seekable(v);
+    this.layout();
+    this._io = new IntersectionObserver((es) => {
+      this.seen = es[es.length - 1].isIntersecting;
+      cancelAnimationFrame(this.raf); this.last = 0;
+      if (!this.seen) this._away();
+      if (this.seen) this.raf = requestAnimationFrame(this._tick);
+      this._play();
+    });
+    this._tick = (now) => { this.tick(now); this.raf = requestAnimationFrame(this._tick); };
+    this._io.observe(this.track);
+  }
+  _play() {
+    const v = this.vid;
+    if (!this.still) { v.loop = false; if (!v.paused && !v._priming) v.pause(); return this._prime(); }
+    v.loop = true; v.playbackRate = 1;
+    if (!this.calm && this.seen) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+  }
+  _prime() {
+    const v = this.vid;
+    if (this.still || v._primed || v._priming || !(v.currentSrc || v.src)) return;
+    const ok = () => { v._priming = false; v._primed = true; if (!this.still) v.pause(); };
+    if (!this.touch) { if (v.readyState >= 2) ok(); return; }
+    v._priming = true;
+    let p; try { p = v.play(); } catch (e) {}
+    if (p && p.then) p.then(ok, (e) => { if (e && e.name === 'NotAllowedError') ok(); else v._priming = false; }); else ok();
+  }
+  // The light film moves the plane at once; the sharp one takes over when it is ready and shows the same frame.
+  _sharpen(url, spare) {
+    if (!this._on) return;
+    const old = this.vid, v = old.cloneNode(false);
+    v.removeAttribute('poster'); v.muted = v.defaultMuted = v.playsInline = true; v.preload = 'auto'; v._whole = true;
+    const swap = () => {
+      if (!this._on) return;
+      if (v.seeking || Math.abs(v.currentTime - old.currentTime) > .008 || old.seeking) {
+        if (!v.seeking) v.currentTime = old.currentTime;
+        return void requestAnimationFrame(swap);
+      }
+      v._primed = true; this.vid = v; old.pause(); old.remove(); this._play();
+    };
+    const ready = () => { v.pause(); v.currentTime = old.currentTime; swap(); };
+    v.addEventListener('loadeddata', () => { if (!this.touch) return ready(); const p = v.play(); if (p && p.then) p.then(ready, ready); else ready(); }, { once: true });
+    v.addEventListener('error', () => { v.remove(); if (spare && this._on && this.vid === old) this._sharpen(spare, null); }, { once: true });
+    old.after(v); v.src = url; v.load();
+  }
+  _seekable(v) {
+    if (v._whole || (v.seekable.length && v.seekable.end(v.seekable.length - 1) > 1)) return;
+    v._whole = true;
+    fetch(v.currentSrc || v.src).then((r) => r.blob()).then((b) => { if (this._on) { const u = URL.createObjectURL(b); (this.urls = this.urls || []).push(u); v._primed = false; v.src = u; } }).catch(() => {});
+  }
+  layout() {
+    const W = this.stage.clientWidth, win = window.innerHeight, tall = Math.max(win, this.probe.offsetHeight || 0);
+    this.still = this.calm || win > 3000;
+    let H = this.still ? 920 : Math.max(tall, 560);
+    if (!this.still && W === this.W && this.H && Math.abs(H - this.H) < 160) H = this.H;
+    this.H = H;
+    this.stage.classList.toggle('pin', !this.still);
+    this.stage.style.height = H + 'px';
+    this.track.style.height = this.still ? 'auto' : Math.round(H * 2) + 'px';
+    this._play();
+    const fh = Math.max(W * 9 / 16, H * .8), fw = fh * 16 / 9;
+    this.film.style.width = fw + 'px'; this.film.style.height = fh + 'px'; this.W = W; this.fw = fw; this.fh = fh;
+    const acts = this.copy.querySelector('.acts');
+    const need = acts.offsetTop + 12 - fh * .075;
+    this.top0 = Math.max(Math.min(Math.max(need, H * .3), H - fh * .56), 0);
+    this.top1 = Math.min(this.top0, Math.max(H - fh, 72));
+    this.draw(this.cur || 0);
+  }
+  tick(now) {
+    if (this.still) return;
+    const r = this.track.getBoundingClientRect(), span = r.height - this.H, v = this.vid;
+    const to = span > 0 ? Math.min(Math.max(-r.top / span, 0), 1) : 0;
+    const dt = Math.min((now - (this.last || now)) / 1000, .1); this.last = now;
+    const x = this.cur === null ? to : this.cur + (to - this.cur) * (1 - Math.exp(-dt * 9));
+    this.cur = Math.abs(to - x) < 5e-4 ? to : x;
+    if (!v._primed) this._wake(now);
+    else {
+      if (!v.paused) v.pause();
+      if (this.cur > .92) this.leg = 'back';
+      else if (this.leg === 'back' && this.cur < .004) this.leg = 'again';
+      this._seek();
+    }
+    this.draw(this.cur);
+  }
+  // The film holds three flights: the first take-off (from its parking spot), the landing (right to left, played as the page
+  // scrolls up) and the start of the next take-off (in from the left). The plane changes direction only while out of sight.
+  _seek() {
+    const v = this.vid, { frames, joins, fps } = this.at, k = this.cur * (frames - 1);
+    const f = this.leg === 'back' ? 2 * frames - 1 - k : this.leg === 'again' && k < joins - 1 ? 2 * frames + k : k;
+    const at = (Math.floor(f) + .5) / fps;
+    if (!v.seeking && Math.abs(v.currentTime - at) > .008) v.currentTime = at;
+  }
+  _wake(now) {
+    const v = this.vid;
+    if (now - (this._asked || 0) < (this.touch ? 700 : 100)) return;
+    this._asked = now;
+    if (v.readyState < 2) { v._wait = 0; return; }
+    if (!v._priming) this._prime(); else if ((v._wait = (v._wait || 0) + 1) > 3) { v._wait = 0; v.pause(); }
+  }
+  _away() {
+    if (this.still || this.track.getBoundingClientRect().bottom > 1) return;
+    this.cur = 1; this.leg = 'back';
+    if (this.vid._primed) this._seek();
+  }
+  draw(p) {
+    const s = (a, b) => { const x = Math.min(Math.max((p - a) / (b - a), 0), 1); return x * x * (3 - 2 * x); };
+    const y = this.top0 + (this.top1 - this.top0) * s(0, .5), k = 1 - s(.04, .3);
+    const C = [0.315, 0.328, 0.356, 0.387, 0.415, 0.44, 0.471, 0.532, 0.591, 0.659, 0.734, 0.828, 0.941, 1.069, 1.205];
+    if (this.leg !== 'first') C.splice(0, 9, 0, 0.008, 0.096, 0.182, 0.269, 0.353, 0.435, 0.514, 0.588);
+    const m = C.length - 1, q = (this.vid._primed ? p : 0) * m, n = Math.min(Math.floor(q), m - 1); this.y = y;
+    const x = Math.min(Math.max(this.W / 2 - this.fw * (C[n] + (C[n + 1] - C[n]) * (q - n)), this.W - this.fw), 0);
+    this.film.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0)';
+    this.copy.style.transform = 'translate3d(0,' + ((y - this.top0) * .4).toFixed(2) + 'px,0)';
+    this.copy.style.opacity = k.toFixed(3);
+    this.copy.style.visibility = k < .01 ? 'hidden' : '';
+  }
+  componentWillUnmount() {
+    this._rvOff = true; clearTimeout(this._rvT); (this._rv || []).forEach((stop) => stop());
+    cancelAnimationFrame(this.raf); this._on = false; this._mounted = false;
+    if (this._io) this._io.disconnect();
+    if (this._menuOff) this._menuOff();
+    removeEventListener('resize', this._layout); removeEventListener('touchstart', this._touch); removeEventListener('touchend', this._touch); document.removeEventListener('visibilitychange', this._hide); removeEventListener('pointerdown', this._touch);
+    if (this.vid) { this.vid.removeEventListener('loadedmetadata', this._meta); this.vid.pause(); }
+    (this.urls || []).forEach((u) => URL.revokeObjectURL(u));
+  }
+}
+window.addEventListener('load', () => {
+  const c = new Component(); c.renderVals(); c.mode = 'day';
+  const binds = [];
+  const walk = (n) => {
+    if (n.nodeType === 3 && n.nodeValue.includes('{{')) binds.push({ n: n, tpl: n.nodeValue });
+    if (n.nodeType === 1) {
+      for (const at of Array.from(n.attributes)) {
+        const m = at.value.match(/^\{\{\s*(\w+)\s*\}\}$/);
+        if (/^on/i.test(at.name) && m) { const key = m[1]; n.addEventListener(at.name.slice(2).toLowerCase(), (e) => { const v = c.renderVals()[key]; if (typeof v === 'function') v(e); }); n.removeAttribute(at.name); }
+        else if (at.value.includes('{{') && at.name !== 'ref') binds.push({ n: n, attr: at.name, tpl: at.value });
+      }
+      if (n.tagName === 'SC-IF') binds.push({ n: n, ifk: (n.getAttribute('value') || '').replace(/[{}\s]/g, '') });
+      n.childNodes.forEach(walk);
+    }
+  };
+  walk(document.body);
+  const fill = () => { const v = c.renderVals(); for (const b of binds) { if (b.ifk) { b.n.style.display = v[b.ifk] ? '' : 'none'; continue; } const out = b.tpl.replace(/\{\{\s*(\w+)\s*\}\}/g, (_, k) => v[k] == null ? '' : String(v[k])); if (b.attr) b.n.setAttribute(b.attr, out); else b.n.nodeValue = out; } };
+  const ss = c.setState.bind(c); c.setState = (x) => { ss(x); fill(); };
+  fill(); c.componentDidMount();
+});
+</script></body>
+</html>
