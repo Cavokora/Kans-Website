@@ -163,7 +163,7 @@ a { color: inherit; }
 .k .more { margin-top: 32px; display: inline-flex; gap: 8px; align-items: center; font-size: 15px; font-weight: 500; color: var(--accent-ink); }
 .k .more .go { transition: transform .16s var(--ease); }
 .k .more:hover .go { transform: translateX(4px); }
-.k .pic { height: 520px; border-radius: 16px; background: url("media/tower.jpg?v=4") center 40% / cover no-repeat; }
+.k .pic { height: 520px; border-radius: 16px; background: url("media/tower.jpg?v=5") center 40% / cover no-repeat; }
 .k .news-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 40px; }
 .k .nrow { display: grid; grid-template-columns: 160px 1fr 20px; gap: 24px; align-items: center; padding: 24px 0; border-top: 1px solid var(--line); }
 .k .nrow:last-child { border-bottom: 1px solid var(--line); }
@@ -229,8 +229,9 @@ a { color: inherit; }
 .k .hero::after { content: none; }
 .k .stage { position: relative; height: 920px; overflow: hidden; background: linear-gradient(180deg, #f1f4f5 0, #fafaf4 300px); }
 .k .stage.pin { position: sticky; top: 0; }
-.k .film { position: absolute; left: 0; top: 0; will-change: transform; background: url(media/hero-poster.jpg?v=6) center / cover no-repeat; }
+.k .film { position: absolute; left: 0; top: 0; will-change: transform; background: url(media/hero-poster.jpg?v=7) center / cover no-repeat; }
 .k .film .vid + .vid { position: absolute; inset: 0; opacity: 0; }
+.k .film .cine { position: absolute; inset: 0; width: 100%; height: 100%; display: block; visibility: hidden; }
 .k .film .vid { display: block; width: 100%; height: 100%; object-fit: cover; background: none; }
 .k .film .glow { position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 220px; background: linear-gradient(90deg, rgb(247, 235, 213) 0%, rgb(250, 239, 221) 10%, rgb(249, 246, 230) 21%, rgb(250, 250, 238) 33%, rgb(249, 250, 244) 47%, rgb(250, 252, 249) 60%, rgb(251, 253, 252) 72%, rgb(249, 250, 245) 86%, rgb(251, 249, 236) 100%); -webkit-mask-image: linear-gradient(0deg, #000, transparent); mask-image: linear-gradient(0deg, #000, transparent); }
 .k .stage .copy { padding-top: 120px; gap: 20px; will-change: transform, opacity; }
@@ -279,7 +280,7 @@ a { color: inherit; }
 .k .c-about .in { display: grid; grid-template-columns: 1fr 1.25fr; gap: 88px; align-items: end; }
 .k .c-about .ph { position: relative; }
 .k .c-about .arch { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 999px 999px 0 0; background: #4d6891; }
-.k .c-about .im { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 2 / 3; background: url("media/tower.jpg?v=4") center / cover no-repeat; }
+.k .c-about .im { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 2 / 3; background: url("media/tower.jpg?v=5") center / cover no-repeat; }
 .k .c-about .lamp { position: absolute; left: 50.6%; top: 27.7%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: #ff5a3c; box-shadow: 0 0 14px 5px rgba(255, 90, 60, .75); animation: lamp 2.8s ease-in-out infinite; }
 .k .c-about .rings { position: absolute; left: 50%; top: 29%; width: 220%; transform: translate(-50%, -50%); pointer-events: none; }
 .k .c-about .rings g { stroke-opacity: .11; }
@@ -560,7 +561,7 @@ a { color: inherit; }
     </header>
     <div class="film">
       <div class="glow" aria-hidden="true"></div>
-      <video class="vid" ref="{{ setVid }}" data-src="media/hero-desktop.mp4?v=6" data-small="media/hero-phone.mp4?v=6" data-fast="media/hero-fast.mp4?v=6" poster="media/hero-poster.jpg?v=6" muted playsinline preload="auto" aria-label="The view from inside the control tower, following an aircraft as it takes off, then another as it lands"></video>
+      <video class="vid" ref="{{ setVid }}" data-src="media/hero-desktop.mp4?v=6" data-small="media/hero-phone.mp4?v=6" data-fast="media/hero-fast.mp4?v=6" data-film="media/hero-desktop-120.mp4?v=7" data-film-small="media/hero-phone-120.mp4?v=7" poster="media/hero-poster.jpg?v=7" muted playsinline preload="auto" aria-label="The view from inside the control tower, following an aircraft as it takes off, then another as it lands"></video>
     </div>
     <div class="in copy">
       <h1>From <span style="white-space: nowrap">take-off</span> to landing, guided by KANS</h1>
@@ -679,6 +680,105 @@ a { color: inherit; }
   <div class="f-base"><div class="in"><span>© 2026 Agjencia e Shërbimeve të Navigacionit Ajror</span><a class="made" href="https://bbros.eu" aria-label="Made with love by BBros"><span>Made with</span><span class="heart" aria-hidden="true">❤️</span><span>by</span><svg class="bb" viewBox="0 0 121 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.7951 23.8136V19.2651C15.7975 19.2651 19.0466 16.0129 19.0466 12.0064C19.0466 8.00002 15.7975 4.74775 11.7951 4.74775V0.1875C18.3049 0.1875 23.6023 5.49012 23.6023 11.9947C23.6023 18.4992 18.3049 23.8018 11.8069 23.8018L11.7951 23.8136Z"/><path d="M0 0.1875C6.5216 0.1875 11.7954 5.47833 11.7954 11.9947C11.7954 18.511 6.5216 23.8136 0 23.8136V0.1875Z"/><path d="M41.8495 5.77292C46.3228 5.77292 49.819 9.27265 49.819 14.7284C49.819 20.1842 46.3228 23.8136 41.8495 23.8136C39.1066 23.8136 37.1525 22.5527 36.0813 21.0327V23.519H31.6668V0.1875H36.0813V8.61277C37.1525 6.99841 39.2008 5.77292 41.8495 5.77292ZM40.684 9.64972C38.3179 9.64972 36.0813 11.4762 36.0813 14.7874C36.0813 18.0986 38.3179 19.925 40.684 19.925C43.0502 19.925 45.3104 18.0279 45.3104 14.7167C45.3104 11.4055 43.0737 9.63794 40.684 9.63794V9.64972Z"/><path d="M63.2034 5.77292C67.6767 5.77292 71.1729 9.27265 71.1729 14.7284C71.1729 20.1842 67.6767 23.8136 63.2034 23.8136C60.4606 23.8136 58.5064 22.5527 57.4352 21.0327V23.519H53.0208V0.1875H57.4352V8.61277C58.5064 6.99841 60.5547 5.77292 63.2034 5.77292ZM62.038 9.64972C59.6718 9.64972 57.4352 11.4762 57.4352 14.7874C57.4352 18.0986 59.6718 19.925 62.038 19.925C64.4041 19.925 66.6643 18.0279 66.6643 14.7167C66.6643 11.4055 64.4277 9.63794 62.038 9.63794V9.64972Z"/><path d="M78.7893 23.5312H74.3749V6.05611H78.7893V8.76634C79.8959 6.96345 81.7205 5.79688 84.1455 5.79688V10.4396H82.9801C80.3667 10.4396 78.7893 11.453 78.7893 14.8231V23.5312Z"/><path d="M94.8579 23.8142C89.8195 23.8142 86.0054 20.2791 86.0054 14.7879C86.0054 9.2968 89.949 5.76172 94.9874 5.76172C100.026 5.76172 103.969 9.26144 103.969 14.7879C103.969 20.3145 99.9315 23.8142 94.8579 23.8142ZM94.8579 19.9609C97.1887 19.9609 99.4253 18.2523 99.4253 14.7879C99.4253 11.3236 97.2475 9.61495 94.9167 9.61495C92.5859 9.61495 90.4787 11.2882 90.4787 14.7879C90.4787 18.2877 92.4917 19.9609 94.8579 19.9609Z"/><path d="M113.893 23.8142C109.514 23.8142 106.453 21.2571 106.265 18.0049H110.703C110.856 19.3246 112.092 20.338 113.858 20.338C115.624 20.338 116.53 19.5485 116.53 18.5351C116.53 15.4125 106.665 17.4039 106.665 10.9936C106.665 8.09487 109.243 5.76172 113.563 5.76172C117.884 5.76172 120.332 8.05952 120.591 11.5357H116.365C116.236 10.1806 115.164 9.26144 113.434 9.26144C111.798 9.26144 110.95 9.92133 110.95 10.9347C110.95 14.1163 120.627 12.1366 120.744 18.5351C120.744 21.5282 118.131 23.8024 113.881 23.8024L113.893 23.8142Z"/></svg></a></div></div>
 </footer>
 </div>
+<script>
+// Plays the hero film frame by frame on a canvas. It decodes ahead of the scroll, so the page never waits for a video seek.
+// Files: H.264 at 120 frames a second, a key frame every 8 frames, every odd frame unreferenced (it can be skipped).
+class KansFilm {
+  static ok() { return !!(window.VideoDecoder && window.EncodedVideoChunk && window.createImageBitmap && window.ReadableStream); }
+  constructor(url, onfail) {
+    this.onfail = onfail; this.got = 0; this.bits = new Map(); this.making = new Set(); this.asked = new Map(); this.jobs = 0; this.want = 0; this.dir = 1; this.fast = false;
+    this._load(url).catch((e) => this._fail(e));
+  }
+  _fail(e) { if (this.dead) return; this.stop(); this.onfail(e); }
+  stop() {
+    this.dead = true; if (this.ac) this.ac.abort();
+    if (this.dec && this.dec.state !== 'closed') this.dec.close();
+    this.bits.forEach((b) => b.close()); this.bits.clear();
+  }
+  async _load(url) {
+    this.ac = new AbortController();
+    const r = await fetch(url, { signal: this.ac.signal }); if (!r.ok || !r.body) throw new Error('film ' + r.status);
+    let buf = new Uint8Array(+r.headers.get('content-length') || 1 << 24);
+    const rd = r.body.getReader();
+    for (;;) {
+      const { done, value } = await rd.read(); if (done || this.dead) break;
+      if (this.got + value.length > buf.length) { const b = new Uint8Array(Math.max(buf.length * 2, this.got + value.length)); b.set(buf.subarray(0, this.got)); buf = b; }
+      buf.set(value, this.got); this.got += value.length; this.buf = buf;
+      if (!this.gops) await this._open();
+      this.pump();
+    }
+    if (!this.dead && !this.gops) throw new Error('film unreadable');
+  }
+  async _open() {
+    const b = this.buf, d = new DataView(b.buffer), end = this.got;
+    const kids = (from, to) => { const m = {}; for (let p = from; p + 8 <= to;) { const n = d.getUint32(p); if (n < 8) break; m[String.fromCharCode(b[p + 4], b[p + 5], b[p + 6], b[p + 7])] = [p + 8, p + n]; p += n; } return m; };
+    const moov = kids(0, end).moov; if (!moov || moov[1] > end) return;
+    let s = moov; for (const k of ['trak', 'mdia', 'minf', 'stbl']) s = kids(s[0], s[1])[k];
+    s = kids(s[0], s[1]);
+    const u = (p) => d.getUint32(p), entry = s.stsd[0] + 8, avcC = kids(entry + 86, entry + u(entry)).avcC;
+    const n = u(s.stsz[0] + 8), same = u(s.stsz[0] + 4), S = [];
+    for (let i = 0; i < n; i++) S.push({ size: same || u(s.stsz[0] + 12 + i * 4), key: false });
+    for (let i = 0, c = u(s.stss[0] + 4); i < c; i++) S[u(s.stss[0] + 8 + i * 4) - 1].key = true;
+    const wide = !!s.co64, co = (s.co64 || s.stco)[0], chunks = u(co + 4), runs = u(s.stsc[0] + 4);
+    for (let c = 0, i = 0, q = 0; c < chunks; c++) {
+      while (q + 1 < runs && u(s.stsc[0] + 8 + (q + 1) * 12) <= c + 1) q++;
+      let at = wide ? u(co + 8 + c * 8) * 4294967296 + u(co + 12 + c * 8) : u(co + 8 + c * 4);
+      for (let k = u(s.stsc[0] + 12 + q * 12); k > 0 && i < n; k--, i++) { S[i].at = at; at += S[i].size; }
+    }
+    let i = 0, t = 0; for (let k = 0, c = u(s.stts[0] + 4); k < c; k++) for (let m = u(s.stts[0] + 8 + k * 8); m > 0; m--) { S[i++].t = t; t += u(s.stts[0] + 12 + k * 8); }
+    if (s.ctts) { i = 0; for (let k = 0, c = u(s.ctts[0] + 4); k < c; k++) for (let m = u(s.ctts[0] + 8 + k * 8); m > 0; m--) S[i++].t += d.getInt32(s.ctts[0] + 12 + k * 8); }
+    S.slice().sort((x, y) => x.t - y.t).forEach((x, k) => { x.n = k; });
+    const desc = b.slice(avcC[0], avcC[1]), hex = (x) => x.toString(16).padStart(2, '0');
+    const cfg = { codec: 'avc1.' + hex(desc[1]) + hex(desc[2]) + hex(desc[3]), codedWidth: d.getUint16(entry + 32), codedHeight: d.getUint16(entry + 34), description: desc };
+    if (!(await VideoDecoder.isConfigSupported(cfg)).supported) throw new Error('codec');
+    if (this.dead) return;
+    this.w = cfg.codedWidth; this.h = cfg.codedHeight; this.count = n;
+    const gops = []; S.forEach((x) => { if (x.key) gops.push([]); gops[gops.length - 1].push(x); });
+    this.of = []; gops.forEach((g, k) => { g.end = Math.max(...g.map((x) => x.at + x.size)); g.forEach((x) => { this.of[x.n] = k; }); });
+    this.dec = new VideoDecoder({ output: (f) => this._out(f), error: (e) => this._fail(e) });
+    this.dec.configure(cfg); this.gops = gops;
+  }
+  // The frames worth keeping: a little behind the plane, the rest ahead of it. Decoders have few buffers, so the span is short.
+  span() { return this.dir > 0 ? [this.want - 2, this.want + 9] : [this.want - 9, this.want + 2]; }
+  _keep(n) { const [lo, hi] = this.span(); return !this.dead && n >= lo - 3 && n <= hi + 3; }
+  _out(f) {
+    const n = f.timestamp; this.beat = performance.now();
+    if (!this._keep(n) || this.bits.has(n) || this.making.has(n)) return f.close();
+    if (this.copy) this._copy(n, f); else this.bits.set(n, f);
+  }
+  // Drawing decoded frames directly is several times faster than copying them. Copies are only for decoders that stall while frames are held.
+  _copy(n, f) {
+    this.making.add(n);
+    createImageBitmap(f).then((b) => { f.close(); this.making.delete(n); if (this._keep(n) && !this.bits.has(n)) this.bits.set(n, b); else b.close(); }, (e) => { f.close(); this._fail(e); });
+  }
+  _stalled() {
+    if (this.copy || !this.jobs || performance.now() - this.beat < 400) return;
+    this.copy = true; const held = Array.from(this.bits); this.bits.clear(); held.forEach(([n, f]) => this._copy(n, f));
+  }
+  has(n) { return !!this.gops && !this.dead && this.gops[this.of[n]].end <= this.got; }
+  aim(n, dir, fast) { this.want = n; if (dir) this.dir = dir; this.fast = fast; this.pump(); }
+  pump() {
+    if (!this.gops || this.dead) return;
+    this._stalled();
+    const [lo, hi] = this.span();
+    this.bits.forEach((b, n) => { if (!this._keep(n)) { b.close(); this.bits.delete(n); } });
+    const steps = this.dir > 0 ? [this.want, hi] : [this.want, lo];
+    for (let n = steps[0]; this.jobs < 3 && (this.dir > 0 ? n <= steps[1] : n >= steps[1]); n += this.dir) {
+      if (n < 0 || n >= this.count || this.bits.has(n) || this.making.has(n)) continue;
+      if (this.fast && n % 2) continue;
+      const k = this.of[n]; if (this.asked.has(k) || !this.has(n)) continue;
+      if (!this.jobs) this.beat = performance.now();
+      this.asked.set(k, 1); this.jobs++;
+      for (const x of this.gops[k]) {
+        if (this.fast && x.n % 2) continue;
+        this.dec.decode(new EncodedVideoChunk({ type: x.key ? 'key' : 'delta', timestamp: x.n, data: this.buf.subarray(x.at, x.at + x.size) }));
+      }
+      this.dec.flush().then(() => setTimeout(() => { this.jobs--; this.asked.delete(k); this.pump(); }, 0), () => {});
+    }
+  }
+  near(n, lo, hi) { let best = -1; this.bits.forEach((b, k) => { if (k >= lo && k <= hi && (best < 0 || Math.abs(k - n) < Math.abs(best - n))) best = k; }); return best; }
+}
+</script>
 <script>
 class DCLogic { constructor(){ this.props = {}; this.state = null; } setState(s){ this.state = Object.assign({}, this.state || {}, s); } }
 class Component extends DCLogic {
@@ -859,7 +959,7 @@ class Component extends DCLogic {
     const big = Math.max(screen.width, window.innerWidth) * (window.devicePixelRatio || 1) > 1700;
     const src = ((light || !big) && small) || v.getAttribute('data-src'), fast = v.getAttribute('data-fast'); v.preload = 'auto';
     const get = (url) => fetch(url).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => { const u = URL.createObjectURL(b); (this.urls = this.urls || []).push(u); return u; });
-    get(fast).then((u) => { if (!this._on) return; v._whole = true; v.src = u; v.load(); return get(src).then((s) => this._sharpen(s, small)); })
+    get(fast).then((u) => { if (!this._on) return; v._whole = true; v.src = u; v.load(); const plain = () => get(src).then((s) => this._sharpen(s, small)).catch(() => {}); return this.still || !KansFilm.ok() ? plain() : this._cine(v.getAttribute((light || !big) ? 'data-film-small' : 'data-film'), plain); })
       .catch(() => { if (this._on && !v.src) { v.src = small || src; v.load(); } });
     this.probe = document.createElement('div');
     this.probe.style.cssText = 'position:absolute;left:0;top:0;width:0;height:100lvh;visibility:hidden;pointer-events:none';
@@ -898,6 +998,30 @@ class Component extends DCLogic {
     let p; try { p = v.play(); } catch (e) {}
     if (p && p.then) p.then(ok, (e) => { if (e && e.name === 'NotAllowedError') ok(); else v._priming = false; }); else ok();
   }
+  // The canvas film covers the light one as soon as it holds the frame the page needs. If it cannot play, the plain film stays.
+  _cine(url, plain) {
+    const c = this.cv = document.createElement('canvas'); c.className = 'cine'; c.setAttribute('aria-hidden', 'true');
+    this.film.appendChild(c); this.cx = c.getContext('2d', { alpha: false });
+    this.reel = new KansFilm(url, () => { c.remove(); this.reel = null; this.shown = null; if (this._on) plain(); });
+  }
+  _paint() {
+    const { frames, joins } = this.at, R = this.reel, k = this.cur * (frames - 1), back = this.leg === 'back';
+    const base = back ? 2 * frames - 1 - k : this.leg === 'again' && k < joins - 1 ? 2 * frames + k : k;
+    const n = Math.round(base * 2), lo = back ? 2 * frames : base >= 2 * frames ? 4 * frames : 0, hi = back ? 4 * frames - 2 : lo ? 4 * frames + 2 * joins - 2 : 2 * frames - 2;
+    const speed = Math.abs(this.vel || 0) * (frames - 1) * 2, dir = Math.sign(this.vel || 0) * (back ? -1 : 1);
+    if (!R || !R.has(Math.min(n, R.count - 1))) { if (this.cv) this.cv.style.visibility = 'hidden'; this.shown = null; return false; }
+    const got = R.near(n, lo, hi), now = performance.now();
+    if (got < 0 || Math.abs(got - n) > 4) this.late = now;
+    if (got >= 0 && got !== this.painted) {
+      if (this.cv.width !== R.w) { this.cv.width = R.w; this.cv.height = R.h; }
+      this.cx.drawImage(R.bits.get(got), 0, 0, R.w, R.h); this.painted = got;
+    }
+    R.aim(n, dir, speed > 200 || now - (this.late || -1e4) < 400);
+    if (got < 0) { if (this.shown === null) return false; this.painted = null; return this.shown >= lo && this.shown <= hi; }
+    this.shown = got; this.cv.style.visibility = 'visible';
+    const f = got / 2; this.at_p = (back ? 2 * frames - 1 - f : lo ? f - 2 * frames : f) / (frames - 1);
+    return true;
+  }
   // The light film moves the plane at once; the sharp one takes over when it is ready and shows the same frame.
   _sharpen(url, spare) {
     if (!this._on) return;
@@ -927,6 +1051,7 @@ class Component extends DCLogic {
     let H = this.still ? 920 : Math.max(tall, 560);
     if (!this.still && W === this.W && this.H && Math.abs(H - this.H) < 160) H = this.H;
     this.H = H;
+    if (this.still && this.cv) { this.cv.style.visibility = 'hidden'; this.shown = this.painted = null; }
     this.stage.classList.toggle('pin', !this.still);
     this.stage.style.height = H + 'px';
     this.track.style.height = this.still ? 'auto' : Math.round(H * 2) + 'px';
@@ -944,14 +1069,20 @@ class Component extends DCLogic {
     const r = this.track.getBoundingClientRect(), span = r.height - this.H, v = this.vid;
     const to = span > 0 ? Math.min(Math.max(-r.top / span, 0), 1) : 0;
     const dt = Math.min((now - (this.last || now)) / 1000, .1); this.last = now;
-    const x = this.cur === null ? to : this.cur + (to - this.cur) * (1 - Math.exp(-dt * 9));
-    this.cur = Math.abs(to - x) < 5e-4 ? to : x;
+    // A critically damped spring: the plane gathers and loses speed gently, and always settles on a whole frame of the film.
+    const goal = Math.round(to * (this.at.frames - 1)) / (this.at.frames - 1), w = 13;
+    if (this.cur === null) { this.cur = goal; this.vel = 0; }
+    else {
+      const d = this.cur - goal, e = Math.exp(-w * dt), g = (this.vel || 0) + w * d;
+      this.cur = Math.min(Math.max(goal + (d + g * dt) * e, 0), 1); this.vel = (this.vel - w * g * dt) * e;
+      if (Math.abs(this.cur - goal) < 4e-4 && Math.abs(this.vel) < 8e-3) { this.cur = goal; this.vel = 0; }
+    }
     if (!v._primed) this._wake(now);
     else {
       if (!v.paused) v.pause();
       if (this.cur > .92) this.leg = 'back';
       else if (this.leg === 'back' && this.cur < .004) this.leg = 'again';
-      this._seek();
+      if (!this._paint()) this._seek();
     }
     this.draw(this.cur);
   }
@@ -972,15 +1103,15 @@ class Component extends DCLogic {
   }
   _away() {
     if (this.still || this.track.getBoundingClientRect().bottom > 1) return;
-    this.cur = 1; this.leg = 'back';
-    if (this.vid._primed) this._seek();
+    this.cur = 1; this.vel = 0; this.leg = 'back';
+    if (this.vid._primed && !this._paint()) this._seek();
   }
   draw(p) {
     const s = (a, b) => { const x = Math.min(Math.max((p - a) / (b - a), 0), 1); return x * x * (3 - 2 * x); };
     const y = this.top0 + (this.top1 - this.top0) * s(0, .5), k = 1 - s(.04, .3);
     const C = [0.315, 0.328, 0.356, 0.387, 0.415, 0.44, 0.471, 0.532, 0.591, 0.659, 0.734, 0.828, 0.941, 1.069, 1.205];
     if (this.leg !== 'first') C.splice(0, 9, 0, 0.008, 0.096, 0.182, 0.269, 0.353, 0.435, 0.514, 0.588);
-    const m = C.length - 1, q = (this.vid._primed ? p : 0) * m, n = Math.min(Math.floor(q), m - 1); this.y = y;
+    const m = C.length - 1, q = (!this.vid._primed ? 0 : this.shown != null ? this.at_p : p) * m, n = Math.min(Math.floor(q), m - 1); this.y = y;
     const x = Math.min(Math.max(this.W / 2 - this.fw * (C[n] + (C[n + 1] - C[n]) * (q - n)), this.W - this.fw), 0);
     this.film.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0)';
     this.copy.style.transform = 'translate3d(0,' + ((y - this.top0) * .4).toFixed(2) + 'px,0)';
@@ -990,6 +1121,7 @@ class Component extends DCLogic {
   componentWillUnmount() {
     this._rvOff = true; clearTimeout(this._rvT); (this._rv || []).forEach((stop) => stop());
     cancelAnimationFrame(this.raf); this._on = false; this._mounted = false;
+    if (this.reel) this.reel.stop();
     if (this._io) this._io.disconnect();
     if (this._menuOff) this._menuOff();
     removeEventListener('resize', this._layout); removeEventListener('touchstart', this._touch); removeEventListener('touchend', this._touch); document.removeEventListener('visibilitychange', this._hide); removeEventListener('pointerdown', this._touch);
